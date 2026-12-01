@@ -1,16 +1,16 @@
 /* Gost32 · kompaktne RLC kartice. Ne dira kartice administratora i drugih uloga. */
 .pp32-guest-project .rlcgrid.rg-grid{
  display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:11px;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:9px;
  align-items:stretch;
 }
 .pp32-guest-project .rlcgrid.rg-grid .gc-rlc-card{
  --gc-accent:#258d9b;
  --gc-soft:rgba(51,157,170,.085);
  min-width:0;
- min-height:160px;
- padding:13px 15px 12px;
+ min-height:142px;
+ padding:11px 12px 10px;
  gap:0;
  border:1px solid var(--border,#d4e3e7);
  border-radius:13px;
@@ -39,11 +39,11 @@
 }
 .pp32-guest-project .gc-card-head{
  display:flex;align-items:center;justify-content:space-between;gap:7px;
- margin-bottom:7px;
+ margin-bottom:6px;
 }
 .pp32-guest-project .gc-code{
  color:var(--gc-accent);
- font-size:15px;font-weight:950;letter-spacing:-.015em;white-space:nowrap;
+ font-size:13px;font-weight:950;letter-spacing:-.015em;white-space:nowrap;
 }
 .pp32-guest-project .gc-index{
  color:var(--muted,#9badb6);
@@ -53,18 +53,18 @@
 .pp32-guest-project .gc-name{
  display:block;
  color:var(--text,#1b3f50);
- font-size:14px;
+ font-size:12.5px;
  font-weight:830;
  letter-spacing:-.015em;
  line-height:1.28;
  overflow-wrap:anywhere;
  min-height:0;
- margin:0 0 8px;
+ margin:0 0 6px;
 }
 .pp32-guest-project .gc-route{
  display:flex;align-items:center;gap:7px;min-width:0;
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
- font-size:10px;font-weight:700;
+ font-size:9px;font-weight:700;
  color:var(--muted,#698691);
 }
 .pp32-guest-project .gc-track{
@@ -77,34 +77,37 @@
 }
 .pp32-guest-project .gc-card-foot{
  display:flex;justify-content:space-between;align-items:center;gap:8px;
- margin-top:auto;padding-top:10px;
+ margin-top:auto;padding-top:7px;
  border-top:1px solid var(--border,#e4edf0);
 }
 .pp32-guest-project .gc-chainage{
  color:var(--muted,#657f8f);
- font-size:11px;font-weight:700;min-width:0;
+ font-size:10px;font-weight:700;min-width:0;
 }
 .pp32-guest-project .gc-go{
  display:grid;place-items:center;flex:none;
- width:25px;height:25px;
+ width:22px;height:22px;
  border:1px solid var(--border,#d9e8ea);
  border-radius:7px;
  color:var(--gc-accent);
  background:var(--gc-soft);
- font-size:15px;font-weight:900;
+ font-size:14px;font-weight:900;
 }
 .pp32-guest-project .rg-heading{margin:22px 0 13px}
 .pp32-guest-project .rg-heading p{max-width:670px}
-@media(max-width:1180px){
+@media(max-width:1100px){
+ .pp32-guest-project .rlcgrid.rg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:840px){
  .pp32-guest-project .rlcgrid.rg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:850px){
- .pp32-guest-project .rlcgrid.rg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:560px){
- .pp32-guest-project .rlcgrid.rg-grid{grid-template-columns:1fr;gap:8px}
- .pp32-guest-project .rlcgrid.rg-grid .gc-rlc-card{min-height:116px;padding:12px 15px 10px}
- .pp32-guest-project .gc-name{font-size:14px;margin-bottom:5px}
+@media(max-width:650px){
+ .pp32-guest-project .rlcgrid.rg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pp32-guest-project .rlcgrid.rg-grid .gc-rlc-card{min-height:128px;padding:10px 11px}
+ .pp32-guest-project .gc-code{font-size:12px}
+ .pp32-guest-project .gc-index{font-size:8px}
+ .pp32-guest-project .gc-name{font-size:12px;margin-bottom:5px}
+ .pp32-guest-project .gc-route{font-size:9px}
  .pp32-guest-project .gc-card-foot{padding-top:6px}
  .pp32-guest-project .rg-heading{margin:17px 0 11px}
 }
