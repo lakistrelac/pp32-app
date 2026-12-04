@@ -7,7 +7,7 @@ const admin=()=>!!isAdmin();
 const valid=f=>!!f&&/\.pdf$/i.test(f.name)&&(!f.type||f.type==='application/pdf')&&f.size>0&&f.size<=MAX;
 function check(r){if(!r?.id||currentRlc?.id!==r.id||currentProject?.code!=='pp32')throw Error('Izaberi RLC iz projekta PP32.')}
 async function docs(r){return api('/rest/v1/documents?rlc_id=eq.'+q(r.id)+'&select=id,category,file_name,storage_path,uploaded_at&order=uploaded_at.desc&limit=300')}
-function head(r,label){return '<main class="wrap sw-wrap"><button class="back" type="button" id="swBack">← '+e(label)+'</button><div class="sw-hero"><span>PP32 / PROJEKTNA DOKUMENTACIJA</span><h1>Dokumentacija · '+e(r.code)+'</h1><p>'+e(r.design_name||'Putni prelaz')+' · '+e(r.chainage||'')+'</p></div>'}
+function head(r,label,book){return '<main class="wrap sw-wrap'+(book==='Sveska 5'?' sw-book-five':'')+'"><button class="back" type="button" id="swBack">← '+e(label)+'</button><div class="sw-hero"><span>PP32 / PROJEKTNA DOKUMENTACIJA</span><h1>Dokumentacija · '+e(r.code)+'</h1><p>'+e(r.design_name||'Putni prelaz')+' · '+e(r.chainage||'')+'</p></div>'}
 function back(action){const x=document.getElementById('swBack');if(x)x.onclick=action}
 function fail(err){alert('Dokumentacija: '+(err?.message||String(err)))}
 function current(r){return currentRlc?.id===r.id&&currentProject?.code==='pp32'}
@@ -64,7 +64,7 @@ T.openBook=async(r,book)=>{
  check(r);if(!books.includes(book))throw Error('Nepoznata sveska.');
  const all=await docs(r);if(!current(r))return;
  const files=all.filter(x=>x.category===book);
- let html=head(r,'Sve sveske')+'<div class="sw-heading"><div><h2>'+book+'</h2><p>PDF dokumenti za '+e(r.code)+'</p></div><span>'+files.length+' dokumenata</span></div>';
+ let html=head(r,'Sve sveske',book)+'<div class="sw-heading"><div><h2>'+book+'</h2><p>PDF dokumenti za '+e(r.code)+'</p></div><span>'+files.length+' dokumenata</span></div>';
  if(admin())html+='<div class="sw-upload"><b>Dodaj PDF u '+book+'</b><p>Samostalno izaberi jedan ili više PDF fajlova.</p><input id="swFiles" type="file" multiple accept=".pdf,application/pdf"><button class="btn" type="button" id="swAdd" disabled>Dodaj PDF</button><small>Najviše 25 MB po dokumentu.</small><p id="swStatus" role="status" aria-live="polite"></p></div>';
  html+='<div class="sw-documents">';
  if(!files.length)html+='<div class="sw-empty">Sveska je spremna za dodavanje PDF dokumenata.</div>';
