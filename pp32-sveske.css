@@ -42,3 +42,47 @@
 .sw-document-actions .sw-delete-button:focus-visible{outline:3px solid rgba(197,75,86,.45);outline-offset:2px}
 .sw-document-actions .sw-delete-button:disabled{opacity:.5;cursor:wait}
 @media(max-width:570px){.sw-document-actions{width:100%;justify-content:flex-end}.sw-document-actions button{min-height:38px}}
+
+
+/* Sveska 5 · nežna crvena nota, u svim RLC-ovima i u samoj svesci.
+ * Samo izgled: Sveska 0 i Sveska 8, PDF akcije i statusi ostaju nepromenjeni. */
+.sw-folder[data-sw-book="5"]{
+ border-color:#e6bbc3;
+ background:linear-gradient(135deg,rgba(192,57,78,.095),rgba(192,57,78,.035)),var(--panel,var(--card,#fff));
+ box-shadow:0 8px 24px rgba(133,46,60,.07);
+}
+.sw-folder[data-sw-book="5"]:hover,
+.sw-folder[data-sw-book="5"]:focus-visible{
+ border-color:#cc8a98;
+ box-shadow:0 12px 24px rgba(142,55,74,.14);
+}
+.sw-folder[data-sw-book="5"] .sw-folder-symbol{
+ background:rgba(194,64,86,.13);
+ color:#a64c5d;
+}
+.sw-folder[data-sw-book="5"] .sw-count{
+ border-color:#e3b8c1;
+ background:rgba(194,64,86,.075);
+}
+.sw-folder[data-sw-book="5"] .sw-link{color:#a4485c}
+.sw-book-five .sw-hero{
+ border-color:#e7c3ca;
+ background:linear-gradient(115deg,rgba(191,63,84,.12),rgba(191,63,84,.035));
+}
+.sw-book-five .sw-heading>span{
+ border-color:#e5bec6;
+ background:rgba(191,63,84,.07);
+}
+.sw-book-five .sw-upload,
+.sw-book-five .sw-document{
+ border-color:#e7c5cc;
+ background:linear-gradient(125deg,rgba(191,63,84,.055),rgba(191,63,84,.018)),var(--panel,var(--card,#fff));
+}
+.sw-book-five .sw-pdf{
+ background:rgba(194,64,86,.12);
+ color:#a64c5d;
+}
+.sw-book-five .sw-empty{
+ border-color:#deb0bb;
+ background:rgba(191,63,84,.055);
+}
