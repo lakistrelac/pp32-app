@@ -104,6 +104,65 @@ function sectionC(c){
  c.sides.map(function(s){return '<tr><td>'+(s.side===0?'Levi':'Desni')+'</td><td>'+fmt(s.tSlow)+'</td><td>'+fmt(s.tOptimal)+'</td><td>'+whole(s.setting)+' s</td></tr>'}).join('')+
  '</tbody></table><p class="ic-footnote">Prikazani prag je računski minimum prema obrascu iz Word dokumenta (najmanje 300 s), ne potvrda parametara za podešavanje stvarnog uređaja.</p></section>';
 }
+
+/* Samostalan stručni zaključak za pojedinačni RLC, odvojen od numeričkog proračuna. */
+function conclusionSection(rlc){
+ const value=String(rlc.inclusion_conclusion||'').trim(),editable=isAdmin();
+ if(!value&&!editable)return '';
+ return '<section class="ic-section ic-conclusion" id="icConclusion">'+
+ '<div class="ic-conclusion-head"><h2>Zaključak – stanje na terenu</h2>'+
+ (editable?'<button type="button" class="btn sec ic-conclusion-edit" id="icConclusionEdit">'+
+ (value?'Izmeni zaključak':'Unesi zaključak')+'</button>':'')+'</div>'+
+ (value?'<p class="ic-conclusion-text"><strong>'+e(value)+'</strong></p>':
+  '<p class="ic-conclusion-empty">Za ovaj prelaz još nije upisan zaključak.</p>')+
+ '<p class="ic-conclusion-note">Posebno terensko zapažanje; ne menja vrednosti proračuna niti zamenjuje projektnu dokumentaciju.</p>'+
+ (editable?'<div class="ic-conclusion-editor" id="icConclusionEditor" hidden>'+
+ '<label for="icConclusionInput">Zaključak za '+e(rlc.code)+' (najviše 4.000 znakova)</label>'+
+ '<textarea id="icConclusionInput" rows="5" maxlength="4000" spellcheck="true" placeholder="Upiši šta pokazuje proračun, a kakva je situacija na terenu...">'+e(value)+'</textarea>'+
+ '<div class="ic-conclusion-controls"><button type="button" class="btn" id="icConclusionSave">Sačuvaj zaključak</button>'+
+ '<button type="button" class="btn sec" id="icConclusionCancel">Odustani</button></div>'+
+ '<p class="ic-conclusion-feedback" id="icConclusionFeedback" role="status" aria-live="polite"></p></div>':'')+
+ '</section>';
+}
+function attachConclusionEditor(rlc,input,items){
+ const edit=document.getElementById('icConclusionEdit');
+ if(!edit)return;
+ const editor=document.getElementById('icConclusionEditor'),
+       textarea=document.getElementById('icConclusionInput'),
+       save=document.getElementById('icConclusionSave'),
+       cancel=document.getElementById('icConclusionCancel'),
+       feedback=document.getElementById('icConclusionFeedback');
+ if(!editor||!textarea||!save||!cancel||!feedback)return;
+ edit.onclick=function(){
+  textarea.value=String(rlc.inclusion_conclusion||'');
+  feedback.textContent='';
+  editor.hidden=false;edit.hidden=true;textarea.focus();
+ };
+ cancel.onclick=function(){editor.hidden=true;edit.hidden=false;feedback.textContent=''};
+ save.onclick=async function(){
+  if(!isAdmin())return;
+  const value=textarea.value.trim(),previous=String(rlc.inclusion_conclusion||'').trim();
+  if(value.length>4000){feedback.textContent='Zaključak može imati najviše 4.000 znakova.';return}
+  if(value===previous){cancel.click();return}
+  if(!value&&previous&&!confirm('Obrisati postojeći zaključak za '+rlc.code+'?'))return;
+  save.disabled=true;cancel.disabled=true;feedback.textContent='Čuvanje zaključka…';
+  try{
+   const updated=await api('/rest/v1/rlcs?id=eq.'+encodeURIComponent(rlc.id)+
+    '&select=id,inclusion_conclusion',{method:'PATCH',headers:{Prefer:'return=representation'},
+    body:JSON.stringify({inclusion_conclusion:value||null,updated_at:new Date().toISOString()})});
+   if(!Array.isArray(updated)||updated.length!==1||updated[0].id!==rlc.id)
+    throw new Error('Čuvanje nije potvrđeno u bazi.');
+   rlc.inclusion_conclusion=updated[0].inclusion_conclusion;
+   if(currentRlc?.id===rlc.id)currentRlc.inclusion_conclusion=updated[0].inclusion_conclusion;
+   render(rlc,input,items);
+   const section=document.getElementById('icConclusion');
+   if(section)section.scrollIntoView({block:'center',behavior:'auto'});
+  }catch(err){
+   feedback.textContent='Greška pri čuvanju: '+(err?.message||String(err));
+   save.disabled=false;cancel.disabled=false;
+  }
+ };
+}
 function render(rlc,input,items){
  if(!items.length)throw Error('Nema dostupnih linijskih pozicija. Proveri pristup projektu i projektnu šifru.');
  const signalRows=items.filter(function(i){return i.item_type==='signal'}).map(function(i){return i.label});
@@ -154,6 +213,7 @@ function render(rlc,input,items){
  '<div class="ic-directions">'+formatSide(calculated.sides[0],'KS1',outer.l,stationOrigin,calculated.rule)+
  formatSide(calculated.sides[1],'KS2',outer.r,stationOrigin,calculated.rule)+'</div></section>'+
  sectionC(calculated)+
+ conclusionSection(rlc)+
  (profile?.role!=='guest_pp32'&&alerts.length?'<section class="ic-section ic-cautions"><h2>Stavke za obaveznu proveru</h2><ul>'+alerts.map(sourceAlert).join('')+'</ul></section>':'')+
  '<footer class="ic-footer">Merodavni projektni podaci: linijska situacija. Metod: Word proračun. Pomoćni ulazi: d i V. Pozicije uključnih tačaka iz projektne linijske imaju prednost nad teorijski izračunatim stacionažama.</footer>'+
  '</main>';
@@ -162,6 +222,7 @@ function render(rlc,input,items){
  if(back)back.onclick=function(){window.rlc(rlc.id)};
  const print=document.getElementById('icPrint');
  if(print)print.onclick=function(){window.print()};
+ attachConclusionEditor(rlc,input,items);
  return {calc:calculated,signals:sig,alertCount:alerts.length};
 }
 async function open(id){
@@ -170,10 +231,15 @@ async function open(id){
  const input=BY_CODE.get(currentRlc.code);
  if(!input)throw new Error('Za '+currentRlc.code+' nedostaju ulazni proračunski parametri.');
  const q=encodeURIComponent(String(id));
- const rows=profile?.role==='guest_pp32'
-  ? await api('/rest/v1/rpc/get_guest_rlc_calculation_items',{method:'POST',body:JSON.stringify({p_rlc_id:id})})
-  : await api('/rest/v1/rlc_line_items?rlc_id=eq.'+q+'&select=item_key,item_type,label&order=sort_order.asc&limit=250');
- return render(currentRlc,input,rows);
+ const [rows,conclusionRows]=await Promise.all([
+  profile?.role==='guest_pp32'
+   ? api('/rest/v1/rpc/get_guest_rlc_calculation_items',{method:'POST',body:JSON.stringify({p_rlc_id:id})})
+   : api('/rest/v1/rlc_line_items?rlc_id=eq.'+q+'&select=item_key,item_type,label&order=sort_order.asc&limit=250'),
+  api('/rest/v1/rlcs?id=eq.'+q+'&select=id,inclusion_conclusion&limit=1')
+ ]);
+ if(!currentRlc||String(currentRlc.id)!==String(id))return;
+ if(!conclusionRows?.length)throw new Error('Zaključak nije moguće učitati za izabrani prelaz.');
+ return render({...currentRlc,inclusion_conclusion:conclusionRows[0].inclusion_conclusion},input,rows);
 }
 window.PP32InclusionRlc={open:open,calculate:calculate,inputCount:INPUTS.length};
 const previousRlc=window.rlc;
