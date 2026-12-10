@@ -84,3 +84,48 @@ body>*:not(#app){display:none!important}
   body:has(#icPrintReport) .ic-report .ic-metric {padding:9px!important}
   body:has(#icPrintReport) .ic-report {font-size:12px!important;line-height:1.35!important}
 }
+
+/* PP32: zaključak o stanju na terenu po RLC-u. Ne menja proračun. */
+.ic-conclusion{
+ border:2px solid #83afbe;border-left:6px solid #357b91;
+ background:var(--panel,var(--card,#fff));box-shadow:0 5px 17px rgba(23,75,94,.075);
+}
+.ic-conclusion-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ic-conclusion-head h2{margin:0!important;font-size:20px;letter-spacing:-.012em}
+.ic-conclusion-edit{font-size:12px;min-height:38px}
+.ic-conclusion-edit[hidden],.ic-conclusion-editor[hidden]{display:none!important}
+.ic-conclusion-text{
+ font-size:17px!important;line-height:1.65!important;margin:17px 0 9px!important;
+ white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text,#183c4f);
+}
+.ic-conclusion-text strong{font-weight:900}
+.ic-conclusion-empty{font-size:13px!important;margin:12px 0!important;color:var(--muted,#617886)}
+.ic-conclusion-note{margin:9px 0 0!important;font-size:11px!important;line-height:1.5!important;color:var(--muted,#657e8b)}
+.ic-conclusion-editor{display:grid;gap:10px;padding-top:15px;margin-top:12px;border-top:1px solid var(--border,#d6e6eb)}
+.ic-conclusion-editor label{font-size:12px;font-weight:850;color:var(--text,#254e62)}
+.ic-conclusion-editor textarea{
+ box-sizing:border-box;width:100%;min-height:132px;resize:vertical;border:1px solid #aacbd4;
+ border-radius:10px;padding:13px 14px;background:var(--panel,var(--card,#fff));
+ color:var(--text,#173e50);font:inherit;font-size:14px;line-height:1.6;
+}
+.ic-conclusion-editor textarea:focus-visible{outline:3px solid rgba(48,132,157,.26);border-color:#3984a0}
+.ic-conclusion-controls{display:flex;flex-wrap:wrap;gap:9px}
+.ic-conclusion-controls button{min-height:39px}
+.ic-conclusion-feedback{font-size:12px!important;min-height:1em;margin:0!important;color:var(--text,#305d73)}
+@media(max-width:750px){
+ .ic-conclusion-head h2{font-size:18px}
+ .ic-conclusion-text{font-size:15px!important}
+ .ic-conclusion-controls button{flex:1 1 130px}
+}
+@media print{
+ body:has(#icPrintReport) .ic-conclusion{
+  border:2px solid #777!important;border-left:5px solid #444!important;
+  background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important;
+ }
+ body:has(#icPrintReport) .ic-conclusion-text{
+  color:#111!important;font-size:16px!important;white-space:pre-wrap!important;
+ }
+ body:has(#icPrintReport) .ic-conclusion-edit,
+ body:has(#icPrintReport) .ic-conclusion-editor{display:none!important}
+ body:has(#icPrintReport) .ic-conclusion-note{color:#444!important}
+}
