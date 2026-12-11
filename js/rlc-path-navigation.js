@@ -28,6 +28,15 @@ function pathway(html){
  if(remarks){steps.push({name:'Primedbe',icon:'✎'});return steps}
  const rlc=currentRlc;
  if(!rlc?.id||rlc.project_id!==projectId)return null;
+ // Project documentation uses a separate main.wrap.sw-wrap layout.
+ // Keep all ancestors clickable, including Documentation from inside a book.
+ if(has(html,'id="swBack"')&&has(html,'class="wrap sw-wrap')){
+  const book=has(html,'class="sw-heading"')?html.match(/<h2>(Sveska [058])<\/h2>/)?.[1]:null;
+  steps.push({name:rlc.code,icon:'↔',navigate:()=>window.rlc(rlc.id)});
+  steps.push({name:'Dokumentacija',icon:'▤',navigate:()=>window.PP32Sveske.open(rlc)});
+  if(book)steps.push({name:book,icon:'▤'});
+  return steps;
+ }
  const isLanding=(has(html,'data-mod=')&&has(html,'class="tiles'))||has(html,'class="tiles pp32-module-grid pp32-guest-tiles"');
  const isInteractive=has(html,'id="ilBack"')||has(html,'id="ilmBack"')||has(html,'id="r18Back"');
  const isPrint=has(html,'class="wrap rp-page"')||has(html,'id="rpReport"');
