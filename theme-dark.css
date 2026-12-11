@@ -1,0 +1,114 @@
+/* PP32 dark appearance. Only the selected dark theme, only on screen.
+   Preserve PDF originals, map tiles, railway SVGs and all print styles. */
+.pp32-swatch-dark{background:linear-gradient(135deg,#101214 50%,#333b42 50%);border-color:#59626a}
+@media screen{
+html[data-pp32-theme="dark"]{
+ color-scheme:dark;
+ --nav:#16191d;--bg:#101214;--ink:#eef2f5;--text:#eef2f5;--muted:#aebbc5;
+ --line:#3a434b;--border:#3a434b;--panel:#1b2025;--card:#1b2025;--blue:#85c9e3;
+ --dark-raised:#242a30;--dark-accent:#8cddd4;--red:#f29ca2;
+}
+html[data-pp32-theme="dark"] .top{background:#15191d;color:var(--ink);border-bottom:1px solid var(--line)}
+html[data-pp32-theme="dark"] .top .role{background:#30383f;color:#e3edf2}
+html[data-pp32-theme="dark"] :is(.top .nav-home,.top .pp32-theme-toggle,.top #out){
+ background:#252d33;color:#dcecf0;border-color:#43535c;box-shadow:none
+}
+html[data-pp32-theme="dark"] :is(.pp32-theme-menu,.pp32-nav-path){
+ background:#1b2025;color:var(--ink);border-color:var(--line);box-shadow:0 10px 28px #0005
+}
+html[data-pp32-theme="dark"] :is(.pp32-theme-menu-title,.pp32-nav-path-title,.pp32-nav-path-hint){color:var(--muted);border-color:var(--line)}
+html[data-pp32-theme="dark"] :is(.pp32-theme-choice,.pp32-nav-path-item){color:#cfdee6}
+html[data-pp32-theme="dark"] :is(.pp32-theme-choice:hover,.pp32-theme-choice.is-selected,.pp32-nav-path-item:hover:not(:disabled),.pp32-nav-path-item[aria-current="page"]){
+ background:#303d43;color:#a6eee4
+}
+html[data-pp32-theme="dark"] .pp32-nav-path-item:not(:first-child):before{border-color:#52636e;color:#aabcc7}
+html[data-pp32-theme="dark"] .pp32-theme-choice .pp32-theme-check{color:var(--dark-accent)}
+html[data-pp32-theme="dark"] :is(.wrap button.back,button.cw-back,button.rp-back,button.pw-back,button.gd-breadcrumb,button.gd-secondary-back,button.il-back,button.lp-back,button.cb-back).app-back-enhanced{
+ background:#242b31!important;color:#d9e9f0!important;border-color:#455760!important;box-shadow:none!important
+}
+html[data-pp32-theme="dark"] .app-back-enhanced>.app-back-arrow{background:#34454e!important;border-color:#52646e!important;color:#eef7f8!important}
+html[data-pp32-theme="dark"] :is(.box,.card,.tile,.row,.form,.panel,.doc,.table,.pane,.home-admin,.home-project-card,.hr-shortcut,.rg-card,.rg-editor-form,.gd-card,.cw-metric,.cw-table-card,.cw-rlc-card,.pw-panel,.pw-module,.pw-list-item,.pw-doc-row,.pw-diary-entry,.pw-table-wrap,.pr-compose,.pr-feed,.pr-entry,.cb-sidebar,.cb-detail,.cb-location,.rp-stat,.rp-table-wrap,.ppmap-home,.ppmap-stage,.ppmap-side,.ppmap-item,.ppmap-editor,.gph-map-card){
+ background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:0 5px 15px #0002
+}
+html[data-pp32-theme="dark"] :is(.home-masthead.hr-enhanced,.home-page .hp-deck-card,.home-page .hp-deck-card:nth-child(2),.home-page .home-guide-banner.gd-home-banner,.gph-hero,.gph-project-card,.rg-project-hero,.gd-hero,.cw-hero,.cb-hero,.il-hero,.pw-workspace .pw-main-hero,.pw-section-hero,.rg-editor-hero,.pr-hero,.rp-report-header){
+ background:linear-gradient(125deg,#191e23,#29333a);color:var(--ink);border-color:#415059
+}
+html[data-pp32-theme="dark"] .tiles.pp32-module-grid :is(.pp32-module-card,.im-line-card){
+ background:radial-gradient(ellipse at 92% 0%,#34464b,transparent 65%),linear-gradient(125deg,#1b2025,#262e34)!important;color:var(--ink)!important;border-color:#43545d!important
+}
+html[data-pp32-theme="dark"] :is(.rg-heading h2,.rg-heading h2 em,.rg-name,.rg-editor-hero h1,.rg-editor-hero p,.rg-editor-hero span,.pp32-modules-heading h2,.pp32-modules-heading h2 em,.cw-heading h2,.cw-heading h2 em,.pw-section-title h2,.pw-module-label b,.pw-panel h2,.pw-list-copy strong,.pw-doc-row strong,.pr-entry h3,.gd-content-heading h2,.gd-section-heading h2,.cb-segment-head h2,.cb-explore-head h2,.cb-detail-id h2,.rp-section-heading h2,.ppmap-head h2,.ppmap-page-top h1,.ppmap-side-title b,.hr-shortcut b,.home-project-card h3,.cw-metric strong,.cw-table-head h3,.cw-table-card td b,.cw-rlc-card>strong,.rp-stat strong,.vd-result strong,.ip-step strong,.ip-kpi-row b){
+ color:var(--ink)
+}
+html[data-pp32-theme="dark"] :is(.rg-heading p,.rg-route,.rg-number,.rg-km,.rg-km span,.rg-progress-caption,.pp32-modules-heading p,.cw-metric>span,.cw-table-head p,.cw-rlc-card>small,.pw-module-label small,.pw-muted,.pw-list-copy small,.pw-doc-row small,.pr-section-head p,.pr-meta,.gd-content-heading p,.cb-detail-id p,.cb-detail-id small,.rp-stat span,.rp-stat small,.rp-footer,.ppmap-head p,.ppmap-page-top p,.ppmap-muted,.hr-shortcut small,.home-project-card p){
+ color:var(--muted)
+}
+html[data-pp32-theme="dark"] :is(.rg-code,.rg-count,.rg-edit,.pp32-module-count,.cw-soft-badge,.cw-rlc-code,.pw-symbol,.pw-number,.gd-counter,.home-section-count,.home-project-index,.home-project-status,.pill,.ppmap-small-action,.cb-stepper button,.cb-view-tabs button,.gd-filter,.ip-mode-btn,.vd-chips button,.ip-chips button){
+ background:#2a343c;color:#c5e1ea;border-color:#43545d
+}
+html[data-pp32-theme="dark"] :is(.rg-search,.cw-search,.gd-search,.cb-search-wrap,.ppmap-home-aside,.ppmap-home-list button,.cb-segment-tabs button,.pw-empty,.pr-empty,.cw-table-empty,.ip-formulas,.ip-kpi-row>div,.ip-rule-table,.vd-formula,.vd-result,.pp32-pdf-strip,.pp32-pdf-batch,.ppmap-popup){
+ background:#22292f;color:var(--ink);border-color:var(--line)
+}
+html[data-pp32-theme="dark"] :is(input:not([type=checkbox]):not([type=radio]),textarea,select){
+ background-color:#151a1e;color:#e8f1f5;border-color:#47545e
+}
+html[data-pp32-theme="dark"] :is(input,textarea)::placeholder{color:#a4b2bd}
+html[data-pp32-theme="dark"] :is(.btn:not(.danger),.tab,.pw-btn:not(.danger),.cw-btn,.rp-action,.ppmap-secondary,.gd-filter.is-active){
+ background:#2b424c;color:#e8f7fa;border-color:#526b76
+}
+html[data-pp32-theme="dark"] :is(.btn.sec,.pw-btn.secondary,.cw-btn-outline,.tab:not(.active)){
+ background:#252c32;color:#dce9ef;border:1px solid #495963
+}
+html[data-pp32-theme="dark"] :is(.btn.danger,.pw-btn.danger){background:#74323a;color:#fff1f2}
+html[data-pp32-theme="dark"] :is(.table,.cw-table-card,.pw-table-wrap,.rp-table-wrap,.ic-report) th{background:#303a41;color:#edf4f7;border-color:var(--line)}
+html[data-pp32-theme="dark"] :is(.table,.cw-table-card,.pw-table-wrap,.rp-table-wrap,.ic-report) td{color:var(--ink);border-color:var(--line)}
+html[data-pp32-theme="dark"] :is(.rp-table-wrap tr:nth-child(even) td,.cw-table-card tbody tr:hover){background:#262e34}
+html[data-pp32-theme="dark"] :is(.notice,.cw-missing-notice,.ic-source-note,.rp-alert,.ip-min-note){background:#382e1d;color:#ffe0a4;border-color:#77613b}
+html[data-pp32-theme="dark"] :is(.pp32-pdf-strip-copy b,.pp32-pdf-file-state,.rg-editor-form label,.pw-field>span,.pr-fields label,.cb-summary-item strong,.gph-map-open,.gph-section-header span){color:#c8e5eb}
+html[data-pp32-theme="dark"] :is(.gph-home,.pp32-guest-project) .gf-feedback{background:#242c32;border-color:#46555e;color:var(--ink)}
+html[data-pp32-theme="dark"] :is(.gph-home,.pp32-guest-project) .gf-copy h2{color:var(--ink)}
+html[data-pp32-theme="dark"] :is(.gph-home,.pp32-guest-project) .gf-copy p{color:var(--muted)}
+html[data-pp32-theme="dark"] :is(.gph-home,.pp32-guest-project) .gf-eyebrow{color:var(--dark-accent)}
+html[data-pp32-theme="dark"] .pp32-guest-project .rlcgrid.rg-grid .gc-rlc-card{
+ background:linear-gradient(145deg,#1b2025,#262e34);border-color:var(--line);color:var(--ink);--gc-accent:#8ed5da
+}
+html[data-pp32-theme="dark"] .pp32-guest-project .rlcgrid.rg-grid .gc-variant-1{--gc-accent:#9bdfbb}
+html[data-pp32-theme="dark"] .pp32-guest-project .rlcgrid.rg-grid .gc-variant-2{--gc-accent:#a9c8f8}
+html[data-pp32-theme="dark"] .pp32-guest-project .rlcgrid.rg-grid .gc-variant-3{--gc-accent:#e8ba90}
+html[data-pp32-theme="dark"] .pp32-guest-project .gc-name{color:var(--ink)}
+html[data-pp32-theme="dark"] :is(.ic-report-head,.ic-section,.ic-metric,.ic-direction,.ic-conclusion-editor textarea,.ic-equation){
+ background:#1b2025;color:var(--ink);border-color:var(--line);box-shadow:none
+}
+html[data-pp32-theme="dark"] .ic-smallwarn{color:#efc194}
+html[data-pp32-theme="dark"] .ic-tile-top>b{color:#a3e0ba}
+html[data-pp32-theme="dark"] .ic-tile-description{color:#c0d1d9}
+html[data-pp32-theme="dark"] .ic-equation strong{color:var(--ink)}
+/* Documentation: dark surfaces and a restrained rose accent for Book 5. */
+html[data-pp32-theme="dark"] .sw-wrap{color:var(--ink)}
+html[data-pp32-theme="dark"] .sw-wrap :is(.sw-hero,.sw-folder,.sw-upload,.sw-document){
+ background:#1b2025;color:var(--ink);border-color:#3d4952;box-shadow:0 7px 20px #0003
+}
+html[data-pp32-theme="dark"] .sw-wrap .sw-hero{background:linear-gradient(120deg,#242c31,#1b2025)}
+html[data-pp32-theme="dark"] .sw-wrap :is(.sw-folder-symbol,.sw-pdf,.sw-count){
+ background:#29383e;color:#a4dedb;border-color:#486069
+}
+html[data-pp32-theme="dark"] .sw-wrap .sw-link{color:#9bded5}
+html[data-pp32-theme="dark"] .sw-wrap .sw-empty{background:#1a2025;border-color:#53636e;color:var(--muted)}
+html[data-pp32-theme="dark"] .sw-wrap .sw-folder:hover,html[data-pp32-theme="dark"] .sw-wrap .sw-folder:focus-visible{border-color:#8cddd4}
+html[data-pp32-theme="dark"] .sw-folder[data-sw-book="5"],
+html[data-pp32-theme="dark"] .sw-book-five :is(.sw-hero,.sw-upload,.sw-document){
+ background:linear-gradient(135deg,#30232b,#211f24);border-color:#694653
+}
+html[data-pp32-theme="dark"] .sw-folder[data-sw-book="5"]:hover,
+html[data-pp32-theme="dark"] .sw-folder[data-sw-book="5"]:focus-visible{border-color:#e5a0b1}
+html[data-pp32-theme="dark"] .sw-folder[data-sw-book="5"] :is(.sw-folder-symbol,.sw-count),
+html[data-pp32-theme="dark"] .sw-book-five :is(.sw-pdf,.sw-heading>span){
+ background:#402b35;border-color:#815365;color:#f0b6c4
+}
+html[data-pp32-theme="dark"] .sw-folder[data-sw-book="5"] .sw-link{color:#efafbf}
+html[data-pp32-theme="dark"] .sw-book-five .sw-empty{background:#282129;border-color:#76505f}
+html[data-pp32-theme="dark"] .sw-document-actions .sw-delete-button{background:#34232a;color:#ffb6be;border-color:#87525d}
+html[data-pp32-theme="dark"] .sw-document-actions .sw-delete-button:hover{background:#4a2b34}
+html[data-pp32-theme="dark"] :is(button,a,input,textarea,select):focus-visible{outline:2px solid #8cddd4;outline-offset:2px}
+/* Technical canvases and embedded PDF/map content retain original paper colors. */
+html[data-pp32-theme="dark"] :is(.line-canvas,.pw-file-preview object){background:#fff;color:#17222d;color-scheme:light}
+}
