@@ -63,6 +63,10 @@ function mount(grid,projectId){
  grid.classList.add('rg-grouped');
  for(const group of groups){
   const details=element('details','rg-railway-group');
+  // Use the same stable railway colour as the geographic map, including
+  // its fallback for new or unassigned railways.
+  const color=window.PP32GeoMap?.lineColor?.(group.key?group.name:'')||'#53677d';
+  details.style.setProperty('--rg-line-color',color);
   const summary=element('summary','rg-railway-summary');
   const track=element('span','rg-railway-symbol');track.setAttribute('aria-hidden','true');
   const name=element('span','rg-railway-name',group.name);
@@ -73,6 +77,10 @@ function mount(grid,projectId){
   for(const card of group.cards){
    // Move the actual card node. Its click, keyboard, edit and progress handlers
    // remain exactly as they were (no rebuilding or duplicate destinations).
+   // Keep the original edit button and its event listener, but move it
+   // beside the code to save a full row in the internal-user cards.
+   const edit=card.querySelector('.rg-edit'),head=card.querySelector('.rg-card-top');
+   if(edit&&head)head.append(edit);
    inner.append(card);
    card.addEventListener('click',()=>preferred.add(group.key),true);
   }
