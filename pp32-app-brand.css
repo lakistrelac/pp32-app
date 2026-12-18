@@ -1,4 +1,4 @@
-/* PP32 app identity. Appears in the actual blue navigation header and on login. */
+/* PP32 identity: original AŽD logo, shared header and sign-in. */
 .top .pp32-brand{
  display:flex;
  align-items:center;
@@ -10,9 +10,14 @@
 }
 .top .pp32-brand-icon{
  display:block;
- width:38px;
- height:38px;
- flex:0 0 38px;
+ box-sizing:border-box;
+ width:60px;
+ height:44px;
+ flex:0 0 60px;
+ object-fit:contain;
+ padding:5px 6px;
+ background:#fff;
+ border:1px solid #dbe8f0;
  border-radius:9px;
  box-shadow:0 2px 8px rgba(0,0,0,.13);
 }
@@ -37,25 +42,33 @@
  letter-spacing:.045em;
  color:rgba(255,255,255,.83);
 }
+html[data-pp32-theme="light"] .top .pp32-brand-copy b,
+html[data-pp32-theme="light"] .top .pp32-brand-copy small{color:#25485c}
+
+/* Full lockup on login: the small lettering stays at its native resolution. */
 .pp32-login-icon{
  display:block;
- width:70px;
- height:70px;
- border-radius:15px;
- margin:0 auto 15px;
- box-shadow:0 7px 20px rgba(16,43,70,.19);
+ box-sizing:content-box;
+ width:159px;
+ max-width:70%;
+ height:auto;
+ object-fit:contain;
+ margin:2px auto 17px;
+ padding:12px 16px;
+ background:#fff;
+ border-radius:12px;
 }
 .login .box>h1{text-align:center;font-size:clamp(22px,4vw,29px);line-height:1.18}
 .login .box>.sub{text-align:center;margin-top:5px;margin-bottom:18px}
 @media(max-width:650px){
  .top .pp32-brand{gap:7px}
- .top .pp32-brand-icon{width:30px;height:30px;flex-basis:30px}
+ .top .pp32-brand-icon{width:47px;height:36px;flex-basis:47px;padding:4px;border-radius:7px}
  .top .pp32-brand-copy b{font-size:16px}
  .top .pp32-brand-copy small{font-size:9px}
 }
 @media(max-width:380px){
  .top .pp32-brand{gap:5px}
- .top .pp32-brand-icon{width:26px;height:26px;flex-basis:26px}
- .top .pp32-brand-copy b{font-size:14px}
- .top .pp32-brand-copy small{font-size:8px}
+ .top .pp32-brand-icon{width:40px;height:32px;flex-basis:40px;padding:3px}
+ .top .pp32-brand-copy b{font-size:14px;letter-spacing:0}
+ .top .pp32-brand-copy small{display:none}
 }
