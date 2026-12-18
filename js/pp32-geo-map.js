@@ -333,5 +333,5 @@ async function mountGuestPreview(area,list,count,legendElement){
  }
  addMap(area,ctx,{editable:false});
 }
-window.PP32GeoMap={open:openFull,parseLocation,mountGuestPreview};
+window.PP32GeoMap={open:openFull,parseLocation,mountGuestPreview,lineColor};
 })();

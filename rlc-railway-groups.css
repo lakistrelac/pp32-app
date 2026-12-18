@@ -115,3 +115,116 @@
 }
 /* Explicit fallback for browsers with older native details implementations. */
 .rg-railway-group:not([open])>.rg-railway-cards{display:none}
+
+
+/* Compact cards within a railway. Railway colour is inherited from the same
+   map palette, not the old index-based guest colour variants. */
+.rg-railway-group{
+ --rg-line-color:#53677d;
+ --rg-color-on-surface:var(--rg-line-color);
+}
+.rg-railway-group .rg-railway-symbol{
+ color:var(--rg-color-on-surface);
+ background:color-mix(in srgb,var(--rg-line-color) 10%,var(--panel,var(--card,#fff)));
+ border-color:color-mix(in srgb,var(--rg-line-color) 30%,var(--line,#d8e4e9));
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards{
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,142px),1fr));
+ padding:9px;gap:7px;
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card{
+ --gc-accent:var(--rg-color-on-surface);
+ --gc-soft:color-mix(in srgb,var(--rg-line-color) 11%,transparent);
+ min-height:120px;
+ padding:8px 9px 9px 12px;
+ border-radius:9px;
+ border:1px solid color-mix(in srgb,var(--rg-line-color) 35%,var(--line,#d8e4e9));
+ background:var(--panel,var(--card,#fff));
+ background:color-mix(in srgb,var(--rg-line-color) 9%,var(--panel,var(--card,#fff)));
+ box-shadow:none;
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card.gc-rlc-card{
+ min-height:94px;
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card::before{
+ top:0;bottom:0;left:0;right:auto;width:4px;height:auto;
+ border-radius:0;
+ background:var(--rg-line-color);
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card::after{display:none}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card:hover{
+ border-color:var(--rg-line-color);
+ background:color-mix(in srgb,var(--rg-line-color) 15%,var(--panel,var(--card,#fff)));
+ transform:translateY(-2px);
+ box-shadow:0 5px 12px rgba(15,54,72,.11);
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card :is(.rg-route,.gc-route,.rg-number,.gc-index,.rg-card-bottom){
+ display:none!important;
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card :is(.rg-card-top,.gc-card-head){
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ gap:4px;margin:0 0 6px;
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card :is(.rg-code,.gc-code){
+ display:inline-flex;align-items:center;
+ background:var(--rg-line-color);color:#fff;
+ border:0;border-radius:5px;padding:4px 6px;
+ font-size:12px;font-weight:850;letter-spacing:0;
+ line-height:1.15;white-space:nowrap;
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card :is(.rg-name,.gc-name){
+ font-size:12px;font-weight:850;line-height:1.27;
+ display:block;min-height:0;margin:0 0 5px;
+ overflow:visible;overflow-wrap:anywhere;
+ -webkit-line-clamp:unset;
+ color:var(--ink,#183b4e);
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card :is(.rg-km,.gc-chainage){
+ font-size:11px;line-height:1.3;
+ margin:0;font-weight:650;color:var(--muted,#5e7581);
+ overflow-wrap:anywhere;
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card .rg-km>span{display:none}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card .gc-card-foot{
+ border-top:0;margin-top:auto;padding:3px 0 0;gap:4px;
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card .gc-go{
+ width:18px;height:18px;border-radius:5px;font-size:12px;
+ color:var(--rg-color-on-surface);
+ border-color:color-mix(in srgb,var(--rg-line-color) 30%,var(--line,#d8e4e9));
+ background:var(--gc-soft);
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card .rg-edit{
+ font-size:10px;line-height:1.15;min-height:27px;padding:5px 6px;
+ border-radius:6px;
+ color:var(--rg-color-on-surface);
+ border-color:color-mix(in srgb,var(--rg-line-color) 28%,var(--line,#d8e4e9));
+ background:var(--panel,var(--card,#fff));
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card .rg-progress-caption{
+ padding-top:7px;margin: auto 0 4px;
+ font-size:10px;gap:4px;line-height:1.2;
+}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card .rg-progress-caption b{font-size:11px}
+.rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card .rg-progress{height:5px}
+html[data-pp32-theme="dark"] .rg-railway-group{
+ --rg-color-on-surface:color-mix(in srgb,var(--rg-line-color) 55%,white);
+}
+html[data-pp32-theme="dark"] .rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card{
+ background:color-mix(in srgb,var(--rg-line-color) 19%,var(--panel,#1b2025));
+}
+html[data-pp32-theme="dark"] .rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card:hover{
+ background:color-mix(in srgb,var(--rg-line-color) 26%,var(--panel,#1b2025));
+}
+@media(max-width:650px){
+ .rlcgrid.rg-grid.rg-grouped .rg-railway-cards{
+  grid-template-columns:repeat(2,minmax(0,1fr));padding:7px;gap:6px;
+ }
+ .rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card{
+  min-height:116px;padding:8px 7px 8px 10px;
+ }
+ .rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card.gc-rlc-card{min-height:90px}
+}
+@media(prefers-reduced-motion:reduce){
+ .rlcgrid.rg-grid.rg-grouped .rg-railway-cards .rg-card:hover{transform:none!important}
+}
