@@ -22,17 +22,19 @@
 .gph-scene-footer{padding:12px 17px;border-top:1px solid rgba(169,231,228,.1)}
 .gph-scene-footer>span:first-child{display:flex;align-items:center;gap:8px}
 .gph-svg{display:block;width:100%;height:auto;max-height:348px}
-.gph-train{animation:gphTrain 16s linear infinite;transform:translateX(-650px)}
-@keyframes gphTrain{0%,26%{transform:translateX(-650px)}38%{transform:translateX(-320px)}69%{transform:translateX(800px)}100%{transform:translateX(800px)}}
-.gph-boom{transform-box:view-box}
-.gph-left-boom{transform-origin:252px 231px;animation:gphBarrierLeft 16s ease-in-out infinite}
-.gph-right-boom{transform-origin:474px 231px;animation:gphBarrierRight 16s ease-in-out infinite}
-@keyframes gphBarrierLeft{0%,12%,96%,100%{transform:rotate(-73deg)}27%,76%{transform:rotate(0deg)}91%{transform:rotate(-73deg)}}
-@keyframes gphBarrierRight{0%,12%,96%,100%{transform:rotate(73deg)}27%,76%{transform:rotate(0deg)}91%{transform:rotate(73deg)}}
-.gph-red{animation:gphRedActive 16s linear infinite;opacity:.23}
-.gph-red-a{animation-name:gphRedA}.gph-red-b{animation-name:gphRedB}
-@keyframes gphRedA{0%,13%,93%,100%{opacity:.2}17%,25%,34%,43%,52%,61%,70%,79%,88%{opacity:1;filter:drop-shadow(0 0 6px #ff6268)}21%,30%,39%,48%,57%,66%,75%,84%{opacity:.2}}
-@keyframes gphRedB{0%,13%,93%,100%{opacity:.2}17%,25%,34%,43%,52%,61%,70%,79%,88%{opacity:.2}21%,30%,39%,48%,57%,66%,75%,84%{opacity:1;filter:drop-shadow(0 0 6px #ff6268)}}
+/* Illustrative animation; the cycle is not a timing model of an actual crossing. */
+.gph-train{animation:gphTrain 20s linear infinite;transform:translateX(-420px)}
+@keyframes gphTrain{0%,30%{transform:translateX(-420px)}70%,100%{transform:translateX(760px)}}
+.gph-boom{transform-box:view-box;animation:gphBarrier 20s ease-in-out infinite;transform:scaleX(.14)}
+.gph-left-boom{transform-origin:281px 86.5px}
+.gph-right-boom{transform-origin:439px 253.5px}
+@keyframes gphBarrier{0%,15%,92%,100%{transform:scaleX(.14)}28%,75%{transform:scaleX(1)}}
+.gph-signal-live{opacity:0;animation:gphSignalCycle 20s steps(1,end) infinite}
+@keyframes gphSignalCycle{0%{opacity:0}8%{opacity:1}94%,100%{opacity:0}}
+.gph-red-a{animation:gphLampA .8s steps(1,end) infinite}
+.gph-red-b{animation:gphLampB .8s steps(1,end) infinite}
+@keyframes gphLampA{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes gphLampB{0%{opacity:0}50%,100%{opacity:1}}
 .gph-workspace{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(300px,.78fr);gap:16px;align-items:stretch;margin-top:18px}
 .gph-map-card,.gph-project-card{min-width:0;border:1px solid #d2e2e8;border-radius:17px;background:var(--panel,var(--card,#fff));box-shadow:0 9px 25px rgba(13,45,69,.065);overflow:hidden}
 .gph-map-card{padding:20px}
@@ -65,4 +67,9 @@
 @media(max-width:1020px){.gph-workspace{grid-template-columns:minmax(0,1.3fr) minmax(270px,.85fr)}.gph-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:24px}.gph-hero h1{font-size:34px}}
 @media(max-width:780px){.gph-hero,.gph-workspace{grid-template-columns:1fr}.gph-hero{padding:23px 18px 17px}.gph-hero h1{margin-top:16px}.gph-visual{max-width:650px}.gph-workspace{gap:12px}.gph-map{height:290px}.gph-project-card{min-height:285px}.gph-project-emblem{font-size:63px;margin-top:20px}.gph-section-header h2{font-size:21px}}
 @media(max-width:460px){.gph-hero h1{font-size:30px}.gph-hero-actions{flex-direction:column}.gph-hero-actions button{width:100%;text-align:center}.gph-map-card{padding:12px}.gph-map{height:270px}.gph-map-quick small{display:none}.gph-hero-tags{gap:6px}}
-@media(prefers-reduced-motion:reduce){.gph-train,.gph-boom,.gph-red{animation:none!important}.gph-train{transform:translateX(-650px)!important}.gph-left-boom{transform:rotate(-73deg)!important}.gph-right-boom{transform:rotate(73deg)!important}.gph-red{opacity:.2!important}}
+@media(prefers-reduced-motion:reduce){
+ .gph-train,.gph-boom,.gph-signal-live,.gph-red-a,.gph-red-b{animation:none!important}
+ .gph-train{transform:translateX(-420px)!important}
+ .gph-boom{transform:scaleX(.14)!important}
+ .gph-signal-live{opacity:0!important}
+}
