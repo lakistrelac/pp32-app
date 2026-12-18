@@ -4,7 +4,100 @@
 const previousHome=window.home,previousGuide=window.guideHome;
 const isGuest=()=>profile?.active===true&&profile.role==='guest_pp32';
 const e=s=>esc(s==null?'':String(s));
-const scene="<div class=\"gph-scene-heading\"><span>PP32 / PUTNI PRELAZI</span><span>SIMBOLIČAN PRIKAZ</span></div>\n<svg class=\"gph-svg\" viewBox=\"0 0 720 320\" role=\"img\" aria-label=\"Animirani putni prelaz sa vozom, svetlima i polubranicima\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs><linearGradient id=\"gph-sky\" x2=\"0\" y2=\"1\"><stop stop-color=\"#15415a\"/><stop offset=\"1\" stop-color=\"#366e76\"/></linearGradient><linearGradient id=\"gph-metal\" x2=\"0\" y2=\"1\"><stop stop-color=\"#d5f4f1\"/><stop offset=\"1\" stop-color=\"#4f91a1\"/></linearGradient></defs>\n<rect width=\"720\" height=\"320\" fill=\"url(#gph-sky)\"/>\n<path d=\"M0 168Q120 132 250 159T520 161T720 145V320H0Z\" fill=\"#235b68\"/>\n<path d=\"M0 192Q135 175 250 189T520 188T720 179V320H0Z\" fill=\"#30716a\"/>\n<g fill=\"#5b9b7c\"><circle cx=\"52\" cy=\"172\" r=\"30\"/><circle cx=\"92\" cy=\"181\" r=\"28\"/><circle cx=\"648\" cy=\"169\" r=\"29\"/><circle cx=\"693\" cy=\"184\" r=\"26\"/></g>\n<path d=\"M316 0H432L490 320H286Z\" fill=\"#283c4e\"/>\n<path d=\"M374 0V131M390 235V320\" stroke=\"#d6e7e5\" stroke-width=\"3\" stroke-dasharray=\"16 13\" opacity=\".6\"/>\n<path d=\"M0 135H720V225H0Z\" fill=\"#233f50\"/>\n<g stroke=\"#78b6b5\" stroke-width=\"6\" opacity=\".6\"><path d=\"M20 145L6 213M70 145L56 213M120 145L106 213M170 145L156 213M220 145L206 213M270 145L256 213M320 145L306 213M370 145L356 213M420 145L406 213M470 145L456 213M520 145L506 213M570 145L556 213M620 145L606 213M670 145L656 213M720 145L706 213\"/></g>\n<path d=\"M0 156H720M0 202H720\" stroke=\"#d5edf1\" stroke-width=\"5\"/>\n<rect x=\"45\" y=\"104\" width=\"108\" height=\"68\" rx=\"7\" fill=\"#102b3f\" stroke=\"#a6dcde\" stroke-width=\"2\"/>\n<text x=\"58\" y=\"124\" fill=\"#a9e5e1\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"700\">PP KUĆICA</text>\n<text x=\"59\" y=\"155\" fill=\"#f1ffff\" font-family=\"Arial,sans-serif\" font-size=\"23\" font-weight=\"800\">RLC</text>\n<g class=\"gph-train\">\n<path d=\"M3 101Q4 90 18 90H374Q396 90 405 109V165H3Z\" fill=\"url(#gph-metal)\" stroke=\"#b3e7e8\" stroke-width=\"2\"/>\n<path d=\"M6 139H405V154H6Z\" fill=\"#1d6684\"/>\n<g fill=\"#164156\" stroke=\"#c9eeee\" stroke-width=\"1.5\"><rect x=\"26\" y=\"101\" width=\"55\" height=\"27\" rx=\"3\"/><rect x=\"95\" y=\"101\" width=\"55\" height=\"27\" rx=\"3\"/><rect x=\"164\" y=\"101\" width=\"55\" height=\"27\" rx=\"3\"/><rect x=\"233\" y=\"101\" width=\"55\" height=\"27\" rx=\"3\"/><rect x=\"302\" y=\"101\" width=\"55\" height=\"27\" rx=\"3\"/></g>\n<g fill=\"#173449\" stroke=\"#7198a5\"><circle cx=\"66\" cy=\"167\" r=\"10\"/><circle cx=\"163\" cy=\"167\" r=\"10\"/><circle cx=\"259\" cy=\"167\" r=\"10\"/><circle cx=\"357\" cy=\"167\" r=\"10\"/></g></g>\n<rect x=\"248\" y=\"188\" width=\"8\" height=\"103\" rx=\"3\" fill=\"#aac8cf\"/>\n<rect x=\"231\" y=\"174\" width=\"40\" height=\"48\" rx=\"8\" fill=\"#132b3d\" stroke=\"#aee4e4\" stroke-width=\"2\"/>\n<circle class=\"gph-red gph-red-a\" cx=\"243\" cy=\"197\" r=\"7\" fill=\"#ff565b\"/>\n<circle class=\"gph-red gph-red-b\" cx=\"260\" cy=\"197\" r=\"7\" fill=\"#ff565b\"/>\n<g class=\"gph-boom gph-left-boom\"><rect x=\"252\" y=\"226\" width=\"131\" height=\"10\" rx=\"5\" fill=\"#f5eeee\"/><path d=\"M272 226v10M305 226v10M338 226v10M370 226v10\" stroke=\"#d3323c\" stroke-width=\"13\"/></g>\n<rect x=\"469\" y=\"188\" width=\"8\" height=\"103\" rx=\"3\" fill=\"#aac8cf\"/>\n<rect x=\"452\" y=\"174\" width=\"40\" height=\"48\" rx=\"8\" fill=\"#132b3d\" stroke=\"#aee4e4\" stroke-width=\"2\"/>\n<circle class=\"gph-red gph-red-b\" cx=\"464\" cy=\"197\" r=\"7\" fill=\"#ff565b\"/>\n<circle class=\"gph-red gph-red-a\" cx=\"481\" cy=\"197\" r=\"7\" fill=\"#ff565b\"/>\n<g class=\"gph-boom gph-right-boom\"><rect x=\"343\" y=\"226\" width=\"131\" height=\"10\" rx=\"5\" fill=\"#f5eeee\"/><path d=\"M360 226v10M395 226v10M427 226v10M460 226v10\" stroke=\"#d3323c\" stroke-width=\"13\"/></g>\n<text x=\"24\" y=\"308\" font-family=\"Arial,sans-serif\" fill=\"#b9e0df\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"2\">PUTNI PRELAZ · PP32</text>\n</svg><div class=\"gph-scene-footer\"><span><i></i> PROJEKTNA DOKUMENTACIJA</span><span>32 RLC-A</span></div>";
+const scene=`<div class="gph-scene-heading"><span>PUTNI PRELAZ</span><span>SIMBOLIČAN PRIKAZ</span></div>
+<svg class="gph-svg" viewBox="0 0 720 340" role="img" aria-label="Šematski prikaz putnog prelaza odozgo, sa prolaskom voza, polubranicima i crvenim putnim signalima. Animacija je ilustrativna, nije prikaz stanja konkretnog prelaza." xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <pattern id="gph-gravel" width="25" height="19" patternUnits="userSpaceOnUse">
+   <rect width="25" height="19" fill="#626a6d"/>
+   <path d="M2 6l3-2 4 3-3 2zM16 14l3-3 4 1-1 3zM19 3l3 1-1 3-3-1zM7 16l3-2 2 3-4 1z" fill="#7c8386" opacity=".5"/>
+  </pattern>
+  <pattern id="gph-sleepers" width="28" height="70" patternUnits="userSpaceOnUse">
+   <rect x="9" y="3" width="9" height="64" rx="1.5" fill="#adb2b0" stroke="#454d50" stroke-width=".7"/>
+   <path d="M9 17h9M9 53h9" stroke="#555f61" stroke-width="2"/>
+  </pattern>
+  <g id="gph-crossbuck">
+   <path d="M-9-9L9 9M9-9L-9 9" stroke="#4a5357" stroke-width="10"/>
+   <path d="M-9-9L9 9M9-9L-9 9" stroke="#f7f7f4" stroke-width="7"/>
+   <path d="M-9-9l3 3M6 6l3 3M9-9l-3 3M-6 6l-3 3" stroke="#c94c48" stroke-width="7"/>
+  </g>
+ </defs>
+ <!-- Neutral overhead plan. Both railway and road share the same projection. -->
+ <rect width="720" height="340" fill="#45554e"/>
+ <path d="M0 16H278M442 16H720M0 324H278M442 324H720" stroke="#6d7c72" stroke-opacity=".52" stroke-width="1"/>
+ <rect x="275" y="0" width="170" height="340" fill="#8b918f"/>
+ <rect x="284" y="0" width="152" height="340" fill="#4d565b"/>
+ <path d="M290 0V119M290 221V340M430 0V119M430 221V340" stroke="#d8dcdb" stroke-width="2.5"/>
+ <path d="M360 0V119M360 221V340" stroke="#edeeeb" stroke-width="2.5" stroke-dasharray="13 12"/>
+ <!-- Stop lines: one for each incoming lane, opposite approaches. -->
+ <path d="M291 70H358M362 270H429" stroke="#edecea" stroke-width="4"/>
+ <!-- Single-track railway; crossing deck replaces sleepers/ballast only within the road. -->
+ <rect x="0" y="125" width="720" height="90" fill="#51595b"/>
+ <rect x="0" y="131" width="720" height="78" fill="url(#gph-gravel)"/>
+ <rect x="0" y="135" width="720" height="70" fill="url(#gph-sleepers)"/>
+ <rect x="275" y="125" width="170" height="90" fill="#3b4246" stroke="#a1a7a5" stroke-width="1.5"/>
+ <path d="M275 148H445M275 192H445" stroke="#7d8687" stroke-width="1.5"/>
+ <path d="M303 125V215M331 125V215M360 125V215M389 125V215M417 125V215" stroke="#596165" stroke-width=".75" opacity=".8"/>
+ <path d="M0 149H720M0 191H720" stroke="#242c31" stroke-width="7"/>
+ <path d="M0 149H720M0 191H720" stroke="#c4ced1" stroke-width="3"/>
+ <path d="M0 147.5H720M0 189.5H720" stroke="#eef3f2" stroke-width=".75" opacity=".8"/>
+ <!-- Small equipment hut and service access, shown without decorative landscape. -->
+ <path d="M112 117V75H275" fill="none" stroke="#8a918e" stroke-width="12" opacity=".65"/>
+ <rect x="67" y="44" width="116" height="70" rx="2" fill="#8c938e"/>
+ <rect x="74" y="50" width="102" height="58" fill="#283638" opacity=".45"/>
+ <rect x="70" y="46" width="102" height="58" rx="1" fill="#d3d9d5" stroke="#575f60" stroke-width="1.2"/>
+ <path d="M70 75H172M78 49V101M164 49V101" stroke="#a4adab" stroke-width="1.2"/>
+ <rect x="137" y="79" width="18" height="23" fill="#87938e" stroke="#53615f"/>
+ <path d="M73 48H169V74H73Z" fill="#b3bdb9"/>
+ <text x="118" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#53615f">RLC</text>
+ <!-- Equipment cabinets adjacent to the opposite approach. -->
+ <g fill="#b2b9b7" stroke="#41494b" stroke-width="1.2">
+  <rect x="488" y="250" width="27" height="35" rx="2"/>
+  <rect x="520" y="256" width="22" height="29" rx="2"/>
+  <path d="M491 257H512M523 262H539" stroke="#6c7878"/>
+ </g>
+ <!-- Vehicle silhouette: two connected coaches, viewed from directly above. -->
+ <g class="gph-train">
+  <rect x="1" y="149" width="178" height="42" rx="7" fill="#171f23" opacity=".55" transform="translate(2 2)"/>
+  <rect x="184" y="149" width="192" height="42" rx="10" fill="#171f23" opacity=".55" transform="translate(2 2)"/>
+  <rect x="4" y="151" width="174" height="38" rx="5" fill="#c8d1d4" stroke="#354951" stroke-width="1.3"/>
+  <path d="M9 155H173M9 185H173" stroke="#315f77" stroke-width="4"/>
+  <path d="M18 163H158M18 177H158" stroke="#a2b2b7" stroke-width="1.1"/>
+  <g stroke="#75878d" fill="#b0bdc1" stroke-width=".8"><rect x="38" y="164" width="24" height="12" rx="2"/><rect x="120" y="164" width="24" height="12" rx="2"/></g>
+  <rect x="178" y="163" width="10" height="14" rx="2" fill="#3b4548"/>
+  <path d="M193 151H351Q367 151 375 163L378 170 375 177Q367 189 351 189H193Q188 189 188 184V156Q188 151 193 151Z" fill="#c8d1d4" stroke="#354951" stroke-width="1.3"/>
+  <path d="M194 155H348Q363 155 369 164M194 185H348Q363 185 369 176" stroke="#315f77" stroke-width="4" fill="none"/>
+  <path d="M349 156Q365 159 373 170Q365 181 349 184L353 177V163Z" fill="#204456" stroke="#172e3c" stroke-width="1"/>
+  <path d="M205 163H340M205 177H340" stroke="#a2b2b7" stroke-width="1.1"/>
+  <g stroke="#75878d" fill="#b0bdc1" stroke-width=".8"><rect x="218" y="164" width="25" height="12" rx="2"/><rect x="286" y="164" width="25" height="12" rx="2"/></g>
+  <path d="M375 166l2 2M375 174l2-2" stroke="#fff4c3" stroke-linecap="round" stroke-width="2.5"/>
+ </g>
+ <!-- Opposite half-barriers block the approaching lanes, not the exit lanes. -->
+ <rect x="264" y="96" width="16" height="29" rx="1.5" fill="#bdc3bf"/>
+ <rect x="440" y="215" width="16" height="29" rx="1.5" fill="#bdc3bf"/>
+ <use href="#gph-crossbuck" transform="translate(263 68) scale(.67)"/>
+ <use href="#gph-crossbuck" transform="translate(457 272) scale(.67)"/>
+ <g transform="translate(263 85)">
+  <rect x="-15" y="-6.5" width="30" height="13" rx="5" fill="#262d30" stroke="#bbc6c3" stroke-width="1"/>
+  <circle cx="-7" cy="0" r="4.8" fill="#673737"/><circle cx="7" cy="0" r="4.8" fill="#673737"/>
+  <g class="gph-signal-live"><circle class="gph-red-a" cx="-7" cy="0" r="4.8" fill="#ff5048"/><circle class="gph-red-b" cx="7" cy="0" r="4.8" fill="#ff5048"/></g>
+ </g>
+ <g transform="translate(457 255)">
+  <rect x="-15" y="-6.5" width="30" height="13" rx="5" fill="#262d30" stroke="#bbc6c3" stroke-width="1"/>
+  <circle cx="-7" cy="0" r="4.8" fill="#673737"/><circle cx="7" cy="0" r="4.8" fill="#673737"/>
+  <g class="gph-signal-live"><circle class="gph-red-a" cx="-7" cy="0" r="4.8" fill="#ff5048"/><circle class="gph-red-b" cx="7" cy="0" r="4.8" fill="#ff5048"/></g>
+ </g>
+ <g class="gph-boom gph-left-boom">
+  <rect x="281" y="83" width="79" height="7" rx="1.5" fill="#f6f6f2" stroke="#7a7776" stroke-width=".6"/>
+  <path d="M288 83v7M306 83v7M324 83v7M342 83v7M355 83v7" stroke="#c83f3e" stroke-width="8"/>
+ </g>
+ <g class="gph-boom gph-right-boom">
+  <rect x="360" y="250" width="79" height="7" rx="1.5" fill="#f6f6f2" stroke="#7a7776" stroke-width=".6"/>
+  <path d="M365 250v7M383 250v7M401 250v7M419 250v7M434 250v7" stroke="#c83f3e" stroke-width="8"/>
+ </g>
+ <g fill="#d9dcda" stroke="#343f41" stroke-width="1.6"><circle cx="281" cy="86.5" r="6.5"/><circle cx="439" cy="253.5" r="6.5"/></g>
+ <g fill="#727e7e"><circle cx="281" cy="86.5" r="2.3"/><circle cx="439" cy="253.5" r="2.3"/></g>
+</svg>
+<div class="gph-scene-footer"><span>ILUSTRATIVNI CIKLUS</span><span>PP32</span></div>`;
 async function guestHome(){
  const projects=await api('/rest/v1/projects?code=eq.pp32&select=id,code,name,description&limit=1');
  const p=projects?.[0];
