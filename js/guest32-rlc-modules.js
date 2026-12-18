@@ -50,6 +50,7 @@ async function showGuestProject(id){
   '<div class="rlcgrid rg-grid pp32-guest-rlcgrid">';
  ordered.forEach((r,i)=>{
   body+='<button type="button" class="tile rg-card gc-rlc-card gc-variant-'+(i%4)+'" data-guest-rlc="'+html(r.id)+'" data-r="'+html(r.id)+'"'+
+   ' data-line="'+html(r.railway_line||'')+'" data-query="'+html([r.code,r.design_name,r.chainage,r.railway_line].join(' '))+'"'+
    ' aria-label="Otvori '+html(r.code)+' · '+html(r.design_name||'Putni prelaz')+'">'+
    '<div class="gc-card-head"><span class="gc-code">'+html(r.code)+'</span>'+
    '<span class="gc-index">'+String(i+1).padStart(2,'0')+' / '+String(ordered.length).padStart(2,'0')+'</span></div>'+

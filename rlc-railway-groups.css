@@ -1,0 +1,117 @@
+/* PP32 railway sections – preserve all existing card styles and role-specific
+   grids; the outside is a compact list, the inside is the original card grid. */
+.rlcgrid.rg-grid.rg-grouped,
+.pp32-guest-project .rlcgrid.rg-grid.rg-grouped{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ gap:10px;
+ --rg-group-columns:5;
+}
+.rg-railway-group{
+ min-width:0;
+ border:1px solid var(--line,#d8e4e9);
+ background:var(--panel,var(--card,#fff));
+ color:var(--ink,#183b4e);
+ border-radius:13px;
+ box-shadow:0 4px 14px rgba(15,54,72,.045);
+}
+.rg-railway-group[hidden],.rg-group-empty[hidden]{display:none!important}
+.rg-railway-summary{
+ display:grid;
+ grid-template-columns:36px minmax(0,1fr) auto 16px;
+ gap:12px;
+ align-items:center;
+ min-height:62px;
+ padding:11px 16px;
+ cursor:pointer;
+ list-style:none;
+ border-radius:12px;
+}
+.rg-railway-summary::-webkit-details-marker{display:none}
+.rg-railway-summary::marker{content:""}
+.rg-railway-summary:hover{background:rgba(84,154,172,.07)}
+.rg-railway-summary:focus-visible{
+ outline:3px solid #50b7c1;
+ outline-offset:3px;
+}
+.rg-railway-name{
+ font-size:15px;
+ font-weight:850;
+ line-height:1.35;
+ overflow-wrap:anywhere;
+}
+.rg-railway-symbol{
+ display:grid;place-items:center;width:36px;height:36px;
+ border-radius:9px;border:1px solid var(--line,#d9e6eb);
+ color:var(--blue,#287d94);
+ background:rgba(74,155,178,.09);
+}
+.rg-railway-symbol::before{
+ content:"";
+ width:17px;height:21px;
+ background:linear-gradient(90deg,transparent 3px,currentColor 3px,currentColor 5px,transparent 5px,transparent 12px,currentColor 12px,currentColor 14px,transparent 14px),
+  repeating-linear-gradient(0deg,transparent 0,transparent 4px,currentColor 4px,currentColor 6px);
+ border-radius:1px;
+}
+.rg-railway-count{
+ color:var(--muted,#607986);
+ font-size:12px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.rg-railway-chevron{
+ width:10px;height:10px;
+ border-right:2px solid currentColor;
+ border-bottom:2px solid currentColor;
+ transform:rotate(45deg);
+ justify-self:center;
+ opacity:.75;
+ margin-top:-4px;
+ transition:transform .15s ease;
+}
+.rg-railway-group[open]>.rg-railway-summary{
+ border-bottom:1px solid var(--line,#d8e4e9);
+ border-radius:12px 12px 0 0;
+}
+.rg-railway-group[open]>.rg-railway-summary .rg-railway-chevron{
+ transform:rotate(225deg);
+ margin-top:4px;
+}
+.rg-railway-cards{
+ display:grid;
+ grid-template-columns:repeat(var(--rg-group-columns),minmax(0,1fr));
+ gap:10px;
+ padding:12px;
+ align-items:stretch;
+}
+.rg-group-empty{
+ padding:22px 18px;
+ color:var(--muted,#607986);
+ text-align:center;
+ border:1px dashed var(--line,#d8e4e9);
+ border-radius:12px;
+ background:var(--panel,var(--card,#fff));
+ font-size:14px;
+}
+.rg-group-toolbar .rg-visible{font-size:12px}
+@media(max-width:1100px){
+ .rlcgrid.rg-grid.rg-grouped,.pp32-guest-project .rlcgrid.rg-grid.rg-grouped{--rg-group-columns:4}
+}
+@media(max-width:840px){
+ .rlcgrid.rg-grid.rg-grouped,.pp32-guest-project .rlcgrid.rg-grid.rg-grouped{--rg-group-columns:3}
+}
+@media(max-width:650px){
+ .rlcgrid.rg-grid.rg-grouped,.pp32-guest-project .rlcgrid.rg-grid.rg-grouped{--rg-group-columns:2;gap:8px}
+ .rg-railway-summary{grid-template-columns:29px minmax(0,1fr) auto 11px;gap:8px;padding:10px 11px;min-height:58px}
+ .rg-railway-symbol{width:29px;height:29px}
+ .rg-railway-symbol::before{transform:scale(.8)}
+ .rg-railway-name{font-size:13px}
+ .rg-railway-count{font-size:11px}
+ .rg-railway-cards{padding:8px;gap:8px}
+ .rg-group-toolbar .rg-visible{justify-self:end}
+}
+@media(prefers-reduced-motion:reduce){
+ .rg-railway-chevron{transition:none}
+}
+/* Explicit fallback for browsers with older native details implementations. */
+.rg-railway-group:not([open])>.rg-railway-cards{display:none}
