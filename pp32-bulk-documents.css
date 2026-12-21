@@ -1,0 +1,35 @@
+/* PP32 administrator bulk PDF screen. Keep all styles local to the new controls. */
+.bd-launch,.bd-hero,.bd-panel{box-sizing:border-box}
+.bd-launch{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:15px 18px;margin:14px 0;background:var(--card,#fff);border:1px solid var(--line,#c9dce6);border-radius:13px;box-shadow:0 3px 13px #193b5710}
+.bd-launch b{display:block;font-size:15px}.bd-launch small{display:block;font-size:12px;margin-top:4px;opacity:.85}
+.bd-launch .btn{flex:none;min-height:42px}
+.bd-wrap{max-width:1400px}
+.bd-hero{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;padding:20px 22px;border-radius:16px;background:linear-gradient(110deg,#102b46,#1c5a74);color:#fff}
+.bd-hero h1{font-size:clamp(21px,3vw,29px);line-height:1.15;margin:0 0 8px;color:#fff!important}
+.bd-hero p{font-size:14px;line-height:1.5;color:#d7ebf2;margin:0}
+.bd-panel{background:var(--card,#fff);border:1px solid var(--line,#d2dfe8);border-radius:16px;padding:18px}
+.bd-drop{border:2px dashed #7cabc2;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 15px;text-align:center;transition:background .15s}
+.bd-drop.bd-drag{background:#76c7df22;border-color:#168bb3}
+.bd-drop-icon{font-size:26px;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#165e83;color:white;font-weight:800}
+.bd-drop small{opacity:.85;font-size:12px}.bd-drop b{font-size:17px}
+.bd-choose{position:relative;cursor:pointer;margin-top:5px;padding:10px 17px;min-height:40px;box-sizing:border-box}
+.bd-choose input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.bd-choose:focus-within{outline:3px solid #3199c5;outline-offset:2px}
+.bd-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.bd-summary>div{border:1px solid var(--line,#ccdee8);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.bd-summary b{font-size:23px;font-weight:850;line-height:1}.bd-summary span{font-size:12px;opacity:.83}
+.bd-list{display:grid;gap:9px}
+.bd-row{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(130px,1fr) 115px minmax(180px,1.4fr);gap:10px;align-items:center;border:1px solid var(--line,#d1dee7);padding:12px;border-radius:11px}
+.bd-row.bd-problem{border-color:#bb8536;background:#cd901311}
+.bd-file{display:flex;align-items:center;gap:9px;min-width:0}
+.bd-pdf{flex:none;font-size:10px;font-weight:900;background:#b04443;color:white;padding:9px 7px;border-radius:5px}
+.bd-file>div{min-width:0}.bd-file b{display:block;font-size:13px;overflow-wrap:anywhere;line-height:1.35}.bd-file small{font-size:11px;opacity:.72}
+.bd-row label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:750;min-width:0}
+.bd-row select{width:100%;max-width:100%;box-sizing:border-box;min-height:38px;border:1px solid var(--line,#b9ccd8);border-radius:7px;padding:7px;font-size:12px;background:var(--card,#fff);color:inherit}
+.bd-row-state{grid-column:1/-1;font-size:12px;line-height:1.4;font-weight:650;opacity:.9;overflow-wrap:anywhere}
+.bd-footer{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.bd-footer small{font-size:12px;max-width:650px;opacity:.82}.bd-footer button{min-height:44px}
+.bd-progress:not(:empty){margin-top:15px;padding:12px 14px;border:1px solid #7eb5c7;border-radius:9px;background:#2689a810;font-size:13px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:950px){.bd-row{grid-template-columns:minmax(150px,1fr) minmax(120px,1fr)}.bd-file{grid-column:1/-1}.bd-row label:last-of-type{grid-column:1/-1}}
+@media(max-width:600px){.bd-launch{align-items:flex-start;flex-direction:column;padding:13px}.bd-launch .btn{width:100%}.bd-panel{padding:11px}.bd-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.bd-hero{padding:16px}.bd-row{gap:8px;padding:10px}.bd-drop{padding:20px 12px}.bd-footer .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.bd-drop{transition:none}}
