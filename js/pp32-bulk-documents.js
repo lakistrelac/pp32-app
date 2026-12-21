@@ -50,6 +50,11 @@ function makeRow(file,rlcs,docs){
  if(!fileOk(file))row.action='skip';
  return row;
 }
+function appendRows(rows,files,rlcs,docs){
+ // Keep previous File objects and any manually edited destination/action.
+ for(const file of Array.from(files||[]))rows.push(makeRow(file,rlcs,docs));
+ return rows;
+}
 function rowProblem(row,rows,docs){
  if(row.action==='skip')return '';
  if(!fileOk(row.file))return 'PDF nije ispravan ili je veći od 25 MB.';
@@ -154,11 +159,12 @@ async function open(projectId){
   rlcs=(await api('/rest/v1/rlcs?project_id=eq.'+q(projectId)+'&select=id,code,design_name&limit=1000')).sort(compare);
   docs=await loadDocs(rlcs);guard();
  }catch(err){if(alive())body.textContent='Greška pri učitavanju: '+err.message;return}
- body.innerHTML='<div id="bdDrop" class="bd-drop"><div class="bd-drop-icon" aria-hidden="true">↑</div><b>Izaberi ili prevuci PDF dokumente</b><small>RLC broj i oznaka sveske 0, 5 ili 8 iz naziva. Do 25 MB po PDF-u.</small><label class="btn bd-choose">Izaberi PDF-ove<input type="file" id="bdFiles" multiple accept=".pdf,application/pdf"></label></div><div class="bd-preview" id="bdPreview"></div><div class="bd-progress" id="bdProgress" role="status"></div>';
+ body.innerHTML='<div id="bdDrop" class="bd-drop"><div class="bd-drop-icon" aria-hidden="true">↑</div><b>Izaberi ili prevuci PDF dokumente</b><small>Dodaj PDF-ove u više navrata; prethodni ostaju na listi. Do 25 MB po PDF-u.</small><label class="btn bd-choose">Izaberi PDF-ove<input type="file" id="bdFiles" multiple accept=".pdf,application/pdf"></label></div><div class="bd-preview" id="bdPreview"></div><div class="bd-progress" id="bdProgress" role="status"></div>';
  const input=root.querySelector('#bdFiles'),drop=root.querySelector('#bdDrop'),preview=root.querySelector('#bdPreview'),progress=root.querySelector('#bdProgress');
  const setFiles=files=>{
   if(busy||done||!alive()||!files.length)return;
-  rows=Array.from(files).map(f=>makeRow(f,rlcs,docs));draw();
+  appendRows(rows,files,rlcs,docs);draw();
+  progress.textContent='Na listi je '+rows.length+' PDF-ova. Možeš dodati još.';
  };
  input.onchange=()=>{setFiles(input.files);input.value=''};
  drop.ondragover=ev=>{ev.preventDefault();if(!busy&&!done)drop.classList.add('bd-drag')};
@@ -181,14 +187,16 @@ async function open(projectId){
      '<label>RLC<select data-bd-rlc="'+i+'"'+disabled+(invalid?' disabled':'')+'>'+opts([['','Izaberi RLC'],...rlcs.map(x=>[idOf(x),x.code+(x.design_name?' · '+x.design_name:'')])],r.rlcId)+'</select></label>'+
      '<label>Sveska<select data-bd-book="'+i+'"'+disabled+(invalid?' disabled':'')+'>'+opts([['','Izaberi svesku'],...BOOKS.map(x=>[x,x])],r.book)+'</select></label>'+
      '<label>Postupak<select data-bd-action="'+i+'"'+disabled+(invalid?' disabled':'')+'>'+opts(options,r.action)+'</select></label>'+
-     '<div class="bd-row-state" role="status">'+e(r.status|| (invalid?'Preskočeno · PDF do 25 MB':problem|| (r.action==='skip'?'Preskočeno':r.action==='add'?'Novi dokument':'Zamena postojećeg PDF-a')))+'</div></article>';
+     '<div class="bd-row-state" role="status">'+e(r.status|| (invalid?'Preskočeno · PDF do 25 MB':problem|| (r.action==='skip'?'Preskočeno':r.action==='add'?'Novi dokument':'Zamena postojećeg PDF-a')))+(busy||done?'':' <button type="button" class="btn sec small" data-bd-remove="'+i+'">Ukloni iz liste</button>')+'</div></article>';
    }).join('')+'</div><div class="bd-footer"><small>'+ (skipped?skipped+' preskočeno. ':'')+'Stari PDF se briše tek kada je novi dokument povezan i upis potvrđen.</small>'+
-   (done?'<button class="btn" type="button" id="bdAgain">Novi uvoz</button>':'<button class="btn" type="button" id="bdRun"'+(busy||issues||!ready?' disabled':'')+'>Potvrdi '+ready+' dokumenata</button>')+'</div>';
+   (done?'<button class="btn" type="button" id="bdAgain">Novi uvoz</button>':'<button class="btn sec" type="button" id="bdClear"'+(busy?' disabled':'')+'>Očisti listu</button><button class="btn" type="button" id="bdRun"'+(busy||issues||!ready?' disabled':'')+'>Potvrdi '+ready+' dokumenata</button>')+'</div>';
   if(done){preview.querySelector('#bdAgain').onclick=()=>open(projectId);return}
   if(busy)return;
   preview.querySelectorAll('[data-bd-rlc]').forEach(n=>n.onchange=()=>{let r=rows[+n.dataset.bdRlc];r.rlcId=n.value;r.action=defaultAction(r,docs);draw()});
   preview.querySelectorAll('[data-bd-book]').forEach(n=>n.onchange=()=>{let r=rows[+n.dataset.bdBook];r.book=n.value;r.action=defaultAction(r,docs);draw()});
   preview.querySelectorAll('[data-bd-action]').forEach(n=>n.onchange=()=>{rows[+n.dataset.bdAction].action=n.value;draw()});
+  preview.querySelectorAll('[data-bd-remove]').forEach(n=>n.onclick=()=>{rows.splice(+n.dataset.bdRemove,1);draw();progress.textContent=rows.length?'Na listi je '+rows.length+' PDF-ova.':'Lista je prazna.'});
+  preview.querySelector('#bdClear').onclick=()=>{if(confirm('Ukloniti sve izabrane fajlove sa liste za uvoz? Dokumentacija na sajtu neće biti promenjena.')){rows=[];draw();progress.textContent='Lista je prazna.'}};
   preview.querySelector('#bdRun').onclick=run;
  }
  async function run(){
