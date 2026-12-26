@@ -33,9 +33,9 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
       "PS3"
     ],
     "signalDetails": {
-      "KS1": "Levo: A-2Y(L)2YB2Y 3×4×1,4, 780 m.",
-      "KS2": "Desno: A-2Y(L)2YDB2Y 3×4×1,4, 780 m.",
-      "PKS": "Desno: A-2Y(L)2YB2Y 3×4×1,4, 600 m; na šemi je oznaka PKS.",
+      "KS1": "Levo: A-2Y2YB2Y 7x1x1,4, 780 m.",
+      "KS2": "Desno: A-2Y2YB2Y 7x1x1,4, 780 m.",
+      "PKS": "Desno: A-2Y2YB2Y 7x1x1,4, 600 m; na šemi je oznaka PKS.",
       "PS1": "Levo, gornji putni signal: A-2Y2YB2Y 40×1×0,9, 35 m.",
       "PS3": "Levo, ispod PS1: A-2Y2YB2Y 40×1×0,9, 35 m.",
       "PS2": "Desno: A-2Y2YB2Y 40×1×0,9, 25 m."
@@ -60,7 +60,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         4
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         2160,
         3
       ],
@@ -125,9 +125,9 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
       "PS2"
     ],
     "signalDetails": {
-      "KS1": "Levo: A-2Y(L)2YB2Y 3×4×1,4 (2 četv.), 780 m.",
-      "KS2": "Desno: A-2Y(L)2YB2Y 3×4×1,4 (2 četv.), 780 m.",
-      "PKS2": "Levo: A-2Y(L)2YB2Y 3×4×1,4 (2 četv.), 130 m.",
+      "KS1": "Levo: A-2Y2YB2Y 7x1x1,4, 780 m.",
+      "KS2": "Desno: A-2Y2YB2Y 7x1x1,4, 780 m.",
+      "PKS2": "Levo: A-2Y2YB2Y 7x1x1,4, 130 m.",
       "PS1": "Levo: A-2Y2YB2Y 40×1×0,9, 50 m.",
       "PS2": "Desno: A-2Y2YB2Y 40×1×0,9, 50 m."
     },
@@ -151,7 +151,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         5
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         1690,
         3
       ],
@@ -211,9 +211,9 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
       "PS2"
     ],
     "signalDetails": {
-      "KS1": "Levo: A-2Y(L)2YB2Y 3×4×1,4 (2 četv.), 780 m.",
-      "KS2": "Desno: A-2Y(L)2YB2Y 3×4×1,4 (2 četv.), 780 m.",
-      "PKS2": "Levo: A-2Y(L)2YB2Y 3×4×1,4 (2 četv.), 630 m.",
+      "KS1": "Levo: A-2Y2YB2Y 7x1x1,4, 780 m.",
+      "KS2": "Desno: A-2Y2YB2Y 7x1x1,4, 780 m.",
+      "PKS2": "Levo: A-2Y2YB2Y 7x1x1,4, 630 m.",
       "PS1": "Levo: A-2Y2YB2Y 40×1×0,9, 35 m.",
       "PS2": "Desno: A-2Y2YB2Y 40×1×0,9, 25 m."
     },
@@ -245,7 +245,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         3
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         2190,
         3
       ],

@@ -45,7 +45,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         5
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         1760,
         3
       ],

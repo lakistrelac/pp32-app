@@ -37,7 +37,7 @@ window.PP32NewLineSites = {
         3
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         1560,
         2
       ],
@@ -105,7 +105,7 @@ window.PP32NewLineSites = {
         3
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         2330,
         3
       ],
@@ -175,7 +175,7 @@ window.PP32NewLineSites = {
         3
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         780,
         1
       ],
@@ -247,7 +247,7 @@ window.PP32NewLineSites = {
         2
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         1560,
         2
       ],
@@ -312,7 +312,7 @@ window.PP32NewLineSites = {
         3
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         780,
         1
       ],
@@ -388,7 +388,7 @@ window.PP32NewLineSites = {
         2
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         1560,
         2
       ],
@@ -453,7 +453,7 @@ window.PP32NewLineSites = {
         3
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         780,
         1
       ],
@@ -528,7 +528,7 @@ window.PP32NewLineSites = {
         4
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         2190,
         3
       ],

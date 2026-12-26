@@ -46,7 +46,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         3
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         null,
         null
       ],
@@ -81,7 +81,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         4
       ]
     ],
-    "notes": "Na originalnoj SPECIFIKACIJI KABLOVA nisu unete kolone L i br. za 3×4×1,4, 5×4×1,4 i 10×4×0,9. Kabl 10×4×0,9 800 m prikazan je na planu kao pult za tastersko uključenje; postojećih 800 m/1 kom u bazi zadržano je kao podatak iz trase, a ne kao potvrđena vrednost zbirne tabele. Napojni kabl 800 m iz ŽS Pančevo Varoš; osvetljenje OS1–OS4.",
+    "notes": "Na originalnoj SPECIFIKACIJI KABLOVA nisu unete kolone L i br. za A-2Y2YB2Y 7x1x1,4, 5×4×1,4 i 10×4×0,9. Kabl 10×4×0,9 800 m prikazan je na planu kao pult za tastersko uključenje; postojećih 800 m/1 kom u bazi zadržano je kao podatak iz trase, a ne kao potvrđena vrednost zbirne tabele. Napojni kabl 800 m iz ŽS Pančevo Varoš; osvetljenje OS1–OS4.",
     "pdf": "3 - Linijska situacija sa planom kablova putnog prelaza(3).pdf",
     "power_source": "ŽS Pančevo Varoš",
     "sourceRule": "Izvorne oznake i raspored iz projektnog PDF-a. Linijska šema je ilustrativna, bez CAD geodetske razmere."
@@ -120,8 +120,8 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
       "K2/12": "Desno: A-2Y(L)2YDB2Y 3×4×0,9 (2 četv.), 1.080 m."
     },
     "signalDetails": {
-      "KS1": "Levo: A-2Y(L)2YDB2Y 3×4×1,4, 780 m.",
-      "KS2": "Desno: A-2Y(L)2YDB2Y 3×4×1,4, 780 m.",
+      "KS1": "Levo: A-2Y2YB2Y 7x1x1,4, 780 m.",
+      "KS2": "Desno: A-2Y2YB2Y 7x1x1,4, 780 m.",
       "PS1": "Levo: A-2Y2YB2Y 40×1×0,9, 50 m.",
       "PS2": "Desno: A-2Y2YB2Y 40×1×0,9, 50 m."
     },
@@ -136,7 +136,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         3
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         1560,
         2
       ],
@@ -205,8 +205,8 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
       "K2/12": "Desno: A-2Y(L)2YB2Y 3×4×0,9, 1.050 m."
     },
     "signalDetails": {
-      "KS1": "Levo: A-2Y(L)2YB2Y 3×4×1,4, 780 m.",
-      "KS2": "Desno: A-2Y(L)2YB2Y 3×4×1,4, 780 m.",
+      "KS1": "Levo: A-2Y2YB2Y 7x1x1,4, 780 m.",
+      "KS2": "Desno: A-2Y2YB2Y 7x1x1,4, 780 m.",
       "PS1": "Levo: A-2Y2YB2Y 40×1×0,9, 25 m.",
       "PS2": "Desno: A-2Y2YB2Y 40×1×0,9, 40 m."
     },
@@ -221,7 +221,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         3
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         1560,
         2
       ],
@@ -292,7 +292,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
       "K3/13_2": "Desno: A-2Y(L)2YB2Y 1×4×0,9, 30 m."
     },
     "signalDetails": {
-      "KS1": "Levo: A-2Y(L)2YB2Y 3×4×1,4 (2 četv.), 780 m.",
+      "KS1": "Levo: A-2Y2YB2Y 7x1x1,4, 780 m.",
       "PS1": "Levo: A-2Y2YB2Y 40×1×0,9, 70 m.",
       "PS2": "Desno: A-2Y2YB2Y 40×1×0,9, 25 m."
     },
@@ -312,7 +312,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         1
       ],
       [
-        "3x4x1.4",
+        "7x1x1,4",
         1050,
         1
       ],
@@ -342,7 +342,7 @@ Object.assign(window.PP32NewLineSites=window.PP32NewLineSites||{},
         4
       ]
     ],
-    "notes": "Na planu nema jasno označenog K2/12 niti KS2 — nisu dodati kao uređaji. Napojni kabl iz SK Banatski Karlovci 30 m, a pult za tastersko uključenje 1.200 m A-2Y(L)2YB2Y 10×4×0,9. Tabela kablova 3×4×1,4 navodi 1.050 m, dok crtež za KS1 pokazuje 780 m; vrednosti nisu usaglašavane. Osvetljenje OS1–OS4.",
+    "notes": "Na planu nema jasno označenog K2/12 niti KS2 — nisu dodati kao uređaji. Napojni kabl iz SK Banatski Karlovci 30 m, a pult za tastersko uključenje 1.200 m A-2Y(L)2YB2Y 10×4×0,9. Tabela kablova A-2Y2YB2Y 7x1x1,4 navodi 1.050 m, dok crtež za KS1 pokazuje 780 m; vrednosti nisu usaglašavane. Osvetljenje OS1–OS4.",
     "pdf": "3 - Linijska situacija sa planom kablova putnog prelaza RLC13.pdf",
     "power_source": "SK Banatski Karlovci",
     "sourceRule": "Izvorne oznake i raspored iz projektnog PDF-a. Linijska šema je ilustrativna, bez CAD geodetske razmere."
