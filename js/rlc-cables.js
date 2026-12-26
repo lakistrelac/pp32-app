@@ -156,7 +156,7 @@ C.perRlc=async function(id,plan=null){
  '<td class="cw-num">'+(x.length_m===null?'<span class="cw-to-check">Na proveru</span>':fmt(x.length_m))+'</td><td class="cw-num">'+(x.cable_count===null?'<span class="cw-to-check">Na proveru</span>':fmt(x.cable_count))+'</td>'+
  (isAdmin()?'<td class="cw-row-actions"><button type="button" data-cwedit="'+E(x.id)+'">Izmeni</button><button type="button" class="cw-row-danger" data-cwdelete="'+E(x.id)+'">Obriši</button></td>':'')+'</tr>').join(''):
  '<tr><td colspan="'+(isAdmin()?6:5)+'" class="cw-table-empty">Nema unetih kablova za ovaj RLC.</td></tr>')+
- '</tbody></table></div></div>'+info()+
+ '</tbody></table></div></div>'+(plan?'':info())+
  (plan?'':'<div class="cw-bottom-actions"><button type="button" class="cw-btn cw-btn-outline" id="cwTotals">← Ukupna rekapitulacija</button></div>');
  screen(body);
  actionsBack(()=>rlc(id));
