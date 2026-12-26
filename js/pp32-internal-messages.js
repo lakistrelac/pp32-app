@@ -8,7 +8,7 @@ const q=v=>encodeURIComponent(String(v));
 const e=v=>esc(v??'');
 const uid=()=>profile?.active&&session?.user?.id?String(session.user.id):null;
 const admin=()=>!!uid()&&isSuperAdmin();
-const roles={admin:'Administrator',leader:'Lider',member:'Korisnik',viewer:'Pregled',guest_pp32:'Gost · PP32'};
+const roles={admin:'Administrator',leader:'Lider',member:'Korisnik',viewer:'Pregled',guest_pp32:'Gost · PP32',member_pp32:'Member32PP'};
 const roleName=r=>roles[r]||r||'Korisnik';
 const name=p=>p?.full_name?.trim()||p?.email||'Korisnik';
 const time=v=>v?new Date(v).toLocaleString('sr-Latn-RS',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';

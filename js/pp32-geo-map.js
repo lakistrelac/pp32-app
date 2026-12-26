@@ -70,7 +70,7 @@ async function load(){
  const records=await api('/rest/v1/rlcs?project_id=eq.'+encodeURIComponent(project.id)+'&select=id,project_id,code,design_name,chainage,railway_line,map_lat,map_lng&order=code.asc&limit=100');
  const ids=records.map(r=>r.id);
  let lineItems=[];
- if(ids.length&&profile?.role!=='guest_pp32'){
+ if(ids.length&&!isScoped32()){
   lineItems=await api('/rest/v1/rlc_line_items?rlc_id=in.('+ids.map(encodeURIComponent).join(',')+')&select=rlc_id,item_key,status&limit=2000');
  }
  const grouped=new Map();
@@ -189,7 +189,7 @@ function openFull(){
   '<aside class="ppmap-side"><div class="ppmap-side-title"><b>Svi prelazi</b><span data-map-side-count></span></div>'+
   '<div class="ppmap-filters"><input id="ppmapSearch" type="search" placeholder="Pretraži RLC, naziv ili km…" aria-label="Pretraži prelaze">'+
   '<select id="ppmapFilter" aria-label="Filtriraj putne prelaze">'+
-  (profile?.role==='guest_pp32'
+  (isScoped32()
     ? '<option value="all">Svi prelazi</option><option value="missing">Bez lokacije</option>'
     : '<option value="all">Svi statusi</option><option value="idle">Nije započeto</option><option value="active">U toku</option><option value="done">Završeno</option><option value="missing">Bez lokacije</option>')+
   '</select></div>'+
@@ -203,7 +203,7 @@ async function initFull(){
  const parent=document.querySelector('.ppmap-page');if(!parent)return;
  const ctx=await load();if(!parent.isConnected)return;
  const editAllowed=isAdmin();
- const guest=profile?.role==='guest_pp32';
+ const guest=isScoped32();
  parent.querySelector('[data-map-total]').textContent=countText(ctx);
  parent.querySelector('#ppmapFullRailLegend').innerHTML=railwayLegend(ctx);
  const search=parent.querySelector('#ppmapSearch'),filter=parent.querySelector('#ppmapFilter');

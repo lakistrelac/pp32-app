@@ -54,11 +54,12 @@ async function deletePdf(r,book,f){
  if(!Array.isArray(removed)||!removed.some(row=>row.id===f.id))
   throw Error('PDF je uklonjen iz skladišta, ali zapis nije potvrđeno uklonjen iz evidencije. Osveži svesku i proveri stanje.');
 }
-function openPdf(f,b){
+T.openDrawing=(plan,button)=>openPdf(plan.documents,button,plan.page_number);
+function openPdf(f,b,page){
  const tab=window.open('about:blank','_blank');
  if(tab){try{tab.document.title=f.file_name;tab.document.body.textContent='Učitavanje PDF-a…'}catch(_){}}
  b.disabled=true;
- signed(f.storage_path).then(url=>{if(tab)tab.location.replace(url);else window.location.assign(url)}).catch(err=>{if(tab)tab.close();fail(err)}).finally(()=>{if(b.isConnected)b.disabled=false});
+ signed(f.storage_path).then(url=>{if(Number.isInteger(page)&&page>0)url+='#page='+page;if(tab)tab.location.replace(url);else window.location.assign(url)}).catch(err=>{if(tab)tab.close();fail(err)}).finally(()=>{if(b.isConnected)b.disabled=false});
 }
 T.openBook=async(r,book)=>{
  check(r);if(!books.includes(book))throw Error('Nepoznata sveska.');

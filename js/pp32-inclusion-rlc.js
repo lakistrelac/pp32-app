@@ -191,7 +191,7 @@ function render(rlc,input,items){
  const html=
  '<main class="wrap ic-report" id="icPrintReport">'+
  '<div class="ic-actions"><button type="button" class="back" id="icBack">← '+e(rlc.code)+'</button>'+
- (profile?.role!=='guest_pp32'?'<button type="button" class="btn sec" id="icPrint">Štampaj / Sačuvaj kao PDF</button>':'')+'</div>'+
+ (!isScoped32()?'<button type="button" class="btn sec" id="icPrint">Štampaj / Sačuvaj kao PDF</button>':'')+'</div>'+
  '<header class="ic-report-head"><span>PP32 / NUMERIČKA DOKUMENTACIJA / RADNI PRORAČUN</span>'+
  '<h1>Proračun uključnih tačaka</h1><h2>'+e(rlc.code)+' · '+e(rlc.design_name||'Putni prelaz')+'</h2>'+
  '<p>Stacionaža prema merodavnoj linijskoj situaciji: '+e(rlc.chainage||'nije uneta')+'</p>'+
@@ -214,7 +214,7 @@ function render(rlc,input,items){
  formatSide(calculated.sides[1],'KS2',outer.r,stationOrigin,calculated.rule)+'</div></section>'+
  sectionC(calculated)+
  conclusionSection(rlc)+
- (profile?.role!=='guest_pp32'&&alerts.length?'<section class="ic-section ic-cautions"><h2>Stavke za obaveznu proveru</h2><ul>'+alerts.map(sourceAlert).join('')+'</ul></section>':'')+
+ (!isScoped32()&&alerts.length?'<section class="ic-section ic-cautions"><h2>Stavke za obaveznu proveru</h2><ul>'+alerts.map(sourceAlert).join('')+'</ul></section>':'')+
  '<footer class="ic-footer">Merodavni projektni podaci: linijska situacija. Metod: Word proračun. Pomoćni ulazi: d i V. Pozicije uključnih tačaka iz projektne linijske imaju prednost nad teorijski izračunatim stacionažama.</footer>'+
  '</main>';
  shell(html);
@@ -232,7 +232,7 @@ async function open(id){
  if(!input)throw new Error('Za '+currentRlc.code+' nedostaju ulazni proračunski parametri.');
  const q=encodeURIComponent(String(id));
  const [rows,conclusionRows]=await Promise.all([
-  profile?.role==='guest_pp32'
+  isScoped32()
    ? api('/rest/v1/rpc/get_guest_rlc_calculation_items',{method:'POST',body:JSON.stringify({p_rlc_id:id})})
    : api('/rest/v1/rlc_line_items?rlc_id=eq.'+q+'&select=item_key,item_type,label&order=sort_order.asc&limit=250'),
   api('/rest/v1/rlcs?id=eq.'+q+'&select=id,inclusion_conclusion&limit=1')

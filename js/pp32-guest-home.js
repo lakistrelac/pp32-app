@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const previousHome=window.home,previousGuide=window.guideHome;
-const isGuest=()=>profile?.active===true&&profile.role==='guest_pp32';
+const isGuest=()=>profile?.active===true&&isScoped32();
 const e=s=>esc(s==null?'':String(s));
 const scene=`<div class="gph-scene-heading"><span>PUTNI PRELAZ</span><span>SIMBOLIČAN PRIKAZ</span></div>
 <svg class="gph-svg" viewBox="0 0 720 340" role="img" aria-label="Šematski prikaz putnog prelaza odozgo, sa prolaskom voza, polubranicima i crvenim putnim signalima. Animacija je ilustrativna, nije prikaz stanja konkretnog prelaza." xmlns="http://www.w3.org/2000/svg">

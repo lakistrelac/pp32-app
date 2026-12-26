@@ -4,7 +4,7 @@
    Other roles follow the original complete PP32 route unchanged. */
 (function(){
 'use strict';
-const isGuest32=()=>profile?.active===true&&profile?.role==='guest_pp32';
+const isGuest32=()=>profile?.active===true&&isScoped32();
 const q=value=>encodeURIComponent(String(value));
 const html=s=>esc(s==null?'':s);
 const previousRlc=window.rlc;
@@ -36,7 +36,7 @@ async function showGuestProject(id){
  let body='<main class="wrap pp32-guest-project">'+
   '<button type="button" class="back" id="guestProjectBack">← Početna</button>'+
   '<div class="hero"><div><h1>'+html(project.name)+'</h1>'+
-  '<p class="sub">Izaberi putni prelaz za dokumentaciju ili proračun uključnih tačaka.</p></div></div>'+
+  '<p class="sub">Izaberi putni prelaz.</p></div></div>'+
   '<section class="gf-feedback gf-project-feedback" aria-label="Primedbe i komentari">'+
    '<span class="gf-symbol" aria-hidden="true">✎</span>'+
    '<div class="gf-copy"><span class="gf-eyebrow">VAŠE MIŠLJENJE JE VAŽNO</span>'+
@@ -45,7 +45,7 @@ async function showGuestProject(id){
    '<button type="button" class="gf-action" id="gfProjectRemarks">Pošalji komentar ili primedbu <b aria-hidden="true">↗</b></button>'+
   '</section>'+
   '<div class="rg-heading"><div><span class="rg-label">PP32 / PUTNI PRELAZI</span>'+
-  '<h2>Izaberi <em>RLC.</em></h2><p>Dokumentacija i proračun posebno za svaki prelaz.</p></div>'+
+  '<h2>Izaberi <em>RLC.</em></h2><p>Dokumentacija i proračun za svaki prelaz.'+(isMember32()?' Planovi kablova se otključavaju nakon provere.':'')+'</p></div>'+
   '<span class="rg-count">'+ordered.length+' RLC-ova</span></div>'+
   '<div class="rlcgrid rg-grid pp32-guest-rlcgrid">';
  ordered.forEach((r,i)=>{
@@ -73,8 +73,39 @@ async function showGuestProject(id){
  });
 }
 
+async function loadPlanCard(r,card){
+ if(!isMember32()||!card)return;
+ const draw=(description,action,icon,disabled)=>{
+  card.disabled=disabled;
+  card.innerHTML='<span class="pp32-mod-top"><span class="pp32-mod-icon" aria-hidden="true">'+icon+'</span></span>'+
+   '<span class="pp32-mod-kicker">Dostupno za Membera 32</span>'+
+   '<strong class="pp32-mod-title">Plan kablova</strong>'+
+   '<span class="pp32-mod-description">'+description+'</span>'+
+   '<span class="pp32-mod-footer">'+action+'</span>';
+ };
+ try{
+  const [plan]=await api('/rest/v1/pp32_member_plans?rlc_id=eq.'+q(r.id)+'&select=page_number,documents(storage_path,file_name)');
+  if(!card.isConnected||!isMember32())return;
+  if(!plan?.documents?.storage_path){
+   draw('Plan za '+html(r.code)+' biće dostupan nakon ažuriranja i provere.','Zaključano do ažuriranja','🔒',true);
+   return;
+  }
+  draw('Crtež iz Sveske 5 i pregled tipova, dužina i količina kablova.','Otvori plan kablova ↗','⌁',false);
+  card.onclick=async()=>{
+   if(!isMember32()||currentRlc?.id!==r.id)return;
+   card.disabled=true;
+   try{await window.PP32Cables.perRlc(r.id,plan)}
+   catch(err){alert('Plan kablova: '+err.message)}
+   finally{card.disabled=false}
+  };
+ }catch(err){
+  draw('Provera dostupnosti nije uspela.','Pokušaj ponovo ↻','↻',false);
+  card.onclick=()=>{card.disabled=true;card.onclick=null;loadPlanCard(r,card)};
+ }
+}
+
 async function showGuestRlc(id){
- const rlcs=await api('/rest/v1/rlcs?id=eq.'+q(id)+'&select=id,code,design_name,chainage,project_id');
+ const rlcs=await api('/rest/v1/rlcs?id=eq.'+q(id)+'&select=id,code,design_name,chainage,project_id,railway_line');
  const rlc=rlcs?.[0];
  if(!rlc)throw new Error('Putni prelaz nije dostupan.');
  const projects=await api('/rest/v1/projects?id=eq.'+q(rlc.project_id)+'&select=id,code,name');
@@ -96,7 +127,9 @@ async function showGuestRlc(id){
     '<strong>Proračun uključnih tačaka</strong>'+
     '<span class="ic-tile-description">Proračun uključnih tačaka posebno za '+html(rlc.code)+'.</span>'+
     '<span class="ic-tile-bottom">Otvori proračun <b aria-hidden="true">↗</b></span></button>'+
+  (isMember32()?'<button type="button" class="tile pp32-module-card pp32-module--cables" id="memberPlan" disabled aria-live="polite">Provera dostupnosti plana…</button>':'')+
   '</div></div>');
+ if(isMember32())loadPlanCard(rlc,document.getElementById('memberPlan'));
  attachBack(rlc,()=>window.project(rlc.project_id));
  document.getElementById('guestDocs').onclick=()=>{
   if(!window.PP32Sveske?.open)return alert('Dokumentacija nije učitana. Osveži aplikaciju.');

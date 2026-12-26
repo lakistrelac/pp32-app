@@ -80,3 +80,8 @@
  .tiles.pp32-module-grid .pp32-module-card:not(.im-line-card){transition:none}
  .tiles.pp32-module-grid .pp32-module-card:not(.im-line-card):hover{transform:none}
 }
+
+.tiles.pp32-module-grid #memberPlan:disabled{cursor:not-allowed;transform:none;opacity:1;--pp32-accent:#ffda96;--pp32-accent-bg:rgba(255,210,125,.09)}
+#memberPlan .pp32-mod-icon{font-size:28px}
+#memberPlan .pp32-mod-kicker{text-transform:none;letter-spacing:.04em;font-size:11px}
+#memberDrawing{white-space:normal;max-width:100%;line-height:1.5}

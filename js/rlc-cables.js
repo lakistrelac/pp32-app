@@ -124,15 +124,26 @@ C.overview=async function(){
  if(isAdmin())document.getElementById('cwAddRlc').onclick=()=>C.addRlc();
  render();
 };
-C.perRlc=async function(id){
- const d=await C.load();
- const r=d.rlcs.find(x=>x.id===id);if(!r)throw Error('RLC nije pronađen.');
- const items=d.items.filter(x=>x.rlc_id===id);
+C.perRlc=async function(id,plan=null){
+ if(isScoped32()&&(!isMember32()||!plan))return;
+ let r,items;
+ if(plan){
+  if(!isMember32()||currentRlc?.id!==id||currentProject?.code!=='pp32')return;
+  r=currentRlc;
+  items=await api('/rest/v1/rlc_cable_items?rlc_id=eq.'+q(id)+'&select=cable_type,construction,material,length_m,cable_count&order=sort_order.asc,created_at.asc');
+  if(!isMember32()||currentRlc!==r||!document.getElementById('memberPlan'))return;
+  if(!items.length)throw Error('Plan nije dostupan. Ponovo otvori prelaz.');
+ }else{
+  const d=await C.load();
+  r=d.rlcs.find(x=>x.id===id);if(!r)throw Error('RLC nije pronađen.');
+  items=d.items.filter(x=>x.rlc_id===id);
+ }
  const body='<button class="cw-back" id="cwBack" type="button">← Nazad na RLC</button>'+
  '<section class="cw-detail-hero">'+
- '<div>'+caption+'<h1>'+E(r.code)+' <span>· '+E(r.design_name||'Putni prelaz')+'</span></h1>'+
+ '<div>'+(plan?'<span class="cw-overline">Member32PP / PLAN KABLOVA</span>':caption)+'<h1>'+E(r.code)+' <span>· '+E(r.design_name||'Putni prelaz')+'</span></h1>'+
  '<p>'+E(r.railway_line||'Pruga nije određena')+' · '+E(r.chainage||'stacionaža nije uneta')+' · Projektna specifikacija kablova</p></div>'+
  '<div class="cw-detail-symbol" aria-hidden="true">Cu<span> / L</span></div></section>'+
+ (plan?'<div class="cw-bottom-actions"><button type="button" class="cw-btn" id="memberDrawing">Otvori crtež · Sveska 5, str. '+E(plan.page_number)+' ↗</button></div>':'')+
  '<div class="cw-metrics cw-detail-metrics">'+metric('Tipova i konstrukcija',items.length)+
  metric('Zbir dužina L',total(items,'length_m'),'m')+metric('Zbir kolone br.',total(items,'cable_count'))+'</div>'+ 
  (items.some(x=>x.length_m===null||x.cable_count===null)?'<p class="cw-missing-notice">Ovaj RLC ima '+items.filter(x=>x.length_m===null||x.cable_count===null).length+' stavke na proveru. Prikazani zbirovi su delimični.</p>':'')+
@@ -146,9 +157,14 @@ C.perRlc=async function(id){
  (isAdmin()?'<td class="cw-row-actions"><button type="button" data-cwedit="'+E(x.id)+'">Izmeni</button><button type="button" class="cw-row-danger" data-cwdelete="'+E(x.id)+'">Obriši</button></td>':'')+'</tr>').join(''):
  '<tr><td colspan="'+(isAdmin()?6:5)+'" class="cw-table-empty">Nema unetih kablova za ovaj RLC.</td></tr>')+
  '</tbody></table></div></div>'+info()+
- '<div class="cw-bottom-actions"><button type="button" class="cw-btn cw-btn-outline" id="cwTotals">← Ukupna rekapitulacija</button></div>';
+ (plan?'':'<div class="cw-bottom-actions"><button type="button" class="cw-btn cw-btn-outline" id="cwTotals">← Ukupna rekapitulacija</button></div>');
  screen(body);
  actionsBack(()=>rlc(id));
+ if(plan){
+  const button=document.getElementById('memberDrawing');
+  button.onclick=()=>{if(isMember32()&&currentRlc===r)window.PP32Sveske.openDrawing(plan,button)};
+  return;
+ }
  document.getElementById('cwTotals').onclick=()=>C.overview();
  if(isAdmin()){
   document.getElementById('cwNewRow').onclick=()=>C.editor(id,null);

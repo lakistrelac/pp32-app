@@ -52,7 +52,7 @@ function pathway(html){
  else if(has(html,'id="icPrintReport"'))name='Proračun uključnih tačaka';
  else if(isPrint)name='PRINT';
  else if(isInteractive)name='Linijska situacija';
- else if(has(html,'class="wrap cw-page"'))name='Kablovi';
+ else if(has(html,'class="wrap cw-page"'))name=has(html,'id="memberDrawing"')?'Plan kablova':'Kablovi';
  else name=name.replace(new RegExp('\\s*[·–-]\\s*'+rlc.code+'\\s*$','i'),'').trim()||'Modul';
  steps.push({name,icon:'◉'});
  return steps;
