@@ -44,6 +44,7 @@ pages.documents=async()=>{
  screen('Dokumentacija','DOKUMENTI I VERZIJE',sectionTitle(docs.length+' dokumenata')+list+upload,P.home);
  document.querySelectorAll('[data-pwfile]').forEach(b=>b.onclick=async()=>{
   const w=window.open('about:blank','_blank');
+  window.AzdMotion?.loading(w,'PP32 · Dokumentacija');
   try{
    const link=await P.signed(b.dataset.pwfile);
    if(w){w.opener=null;w.location.href=link;}else{window.location.assign(link);}

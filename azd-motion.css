@@ -1,0 +1,11 @@
+.azd-motion{display:block;position:relative;overflow:hidden;padding:0;border:0;background:#fff;line-height:0;box-sizing:border-box}
+.azd-motion video{visibility:hidden;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:auto;pointer-events:none}
+.azd-login{width:191px;max-width:90%;margin:2px auto 17px;border-radius:12px}
+.azd-login img.pp32-login-icon{width:100%;max-width:none;margin:0;box-sizing:border-box}
+.top .azd-head{cursor:pointer;flex:none;border-radius:9px}
+.top .azd-head video{width:auto;height:124%}
+.azd-intro[open]{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#040d19;overflow:hidden}
+.azd-intro::backdrop{background:#040d19}
+.azd-intro video{display:block;width:min(90vw,75vh,580px);height:auto}
+.azd-intro button{position:absolute;right:20px;bottom:max(24px,env(safe-area-inset-bottom));padding:10px 18px;color:#eefaff;background:#0c2134;border:1px solid #49687e;border-radius:24px;cursor:pointer;font:600 14px system-ui}
+@media(prefers-reduced-motion:reduce){.azd-motion video{display:none}}

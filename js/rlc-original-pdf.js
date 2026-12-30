@@ -47,7 +47,7 @@ P.attach=function(rlc,reload){
  if(button&&!button.disabled)button.onclick=async()=>{
   // Browser popup blockers require opening a new tab directly on the click.
   const tab=window.open('about:blank','_blank');
-  if(tab){try{tab.document.title='Originalna linijska situacija';tab.document.body.textContent='Učitavanje projektnog PDF-a…'}catch(_){}}
+ window.AzdMotion?.loading(tab,'Originalna linijska situacija');
   button.disabled=true;
   try{
    const url=await signed(rlc.line_storage_path);
