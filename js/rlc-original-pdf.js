@@ -47,10 +47,10 @@ P.attach=function(rlc,reload){
  if(button&&!button.disabled)button.onclick=async()=>{
   // Browser popup blockers require opening a new tab directly on the click.
   const tab=window.open('about:blank','_blank');
- window.AzdMotion?.loading(tab,'Originalna linijska situacija');
+ const cycle=window.AzdMotion?.loading(tab,'Originalna linijska situacija');
   button.disabled=true;
   try{
-   const url=await signed(rlc.line_storage_path);
+   const [url]=await Promise.all([signed(rlc.line_storage_path),cycle]);
    if(tab)tab.location.replace(url);
    else window.location.assign(url);
   }catch(error){

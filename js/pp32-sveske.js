@@ -57,9 +57,9 @@ async function deletePdf(r,book,f){
 T.openDrawing=(plan,button)=>openPdf(plan.documents,button,plan.page_number);
 function openPdf(f,b,page){
  const tab=window.open('about:blank','_blank');
- window.AzdMotion?.loading(tab,f.file_name);
+ const cycle=window.AzdMotion?.loading(tab,f.file_name);
  b.disabled=true;
- signed(f.storage_path).then(url=>{if(Number.isInteger(page)&&page>0)url+='#page='+page;if(tab)tab.location.replace(url);else window.location.assign(url)}).catch(err=>{if(tab)tab.close();fail(err)}).finally(()=>{if(b.isConnected)b.disabled=false});
+ Promise.all([signed(f.storage_path),cycle]).then(([url])=>{if(Number.isInteger(page)&&page>0)url+='#page='+page;if(tab)tab.location.replace(url);else window.location.assign(url)}).catch(err=>{if(tab)tab.close();fail(err)}).finally(()=>{if(b.isConnected)b.disabled=false});
 }
 T.openBook=async(r,book)=>{
  check(r);if(!books.includes(book))throw Error('Nepoznata sveska.');

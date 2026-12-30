@@ -66,15 +66,28 @@ window.AzdMotion=(()=>{
    const label=doc.createElement('p');label.textContent='Učitavanje dokumentacije…';label.setAttribute('role','status');
    doc.body.replaceChildren(label);
    if(reduced())return;
-   const v=video(doc,'dark');v.loop=true;v.style.cssText='width:min(62vw,320px,55vh);height:auto';
-   doc.body.prepend(v);v.playbackRate=1.5;play(v,()=>v.remove());
+   const v=video(doc,'dark');v.loop=false;v.style.cssText='width:min(62vw,320px,55vh);height:auto';
+   doc.body.prepend(v);
+   // Wait for the actual last frame. Blocked or stalled playback must not block the PDF.
+   return new Promise(resolve=>{
+    const clock=tab.setTimeout(finish,7000);
+    function finish(){
+     tab.clearTimeout(clock);
+     v.onended=v.onerror=null;
+     resolve();
+    }
+    v.onended=finish;
+    v.onerror=finish;
+    v.defaultPlaybackRate=v.playbackRate=2;
+    play(v,finish);
+   }).catch(()=>{});
   }catch{}
  }
  async function openFile(path,sign){
   const tab=window.open('about:blank','_blank');
-  loading(tab,'PP32 · Dokumentacija');
+  const cycle=loading(tab,'PP32 · Dokumentacija');
   try{
-   const link=await sign(path);
+   const [link]=await Promise.all([sign(path),cycle]);
    if(tab){tab.opener=null;tab.location.replace(link)}else window.location.assign(link);
   }catch(e){if(tab)tab.close();throw e}
  }
