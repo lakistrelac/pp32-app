@@ -1,0 +1,104 @@
+/* Admin red — screen only. Railway colors, status controls and drawings retain their own palettes. */
+@media screen {
+html[data-pp32-theme="adminred"] {
+  --nav:#211d27; --bg:#f5f5f7; --ink:#241f29; --text:var(--ink); --muted:#615e69;
+  --line:#e2e0e5; --panel:#fff; --card:#fff; --blue:#a2223e;
+  --ruby:#ad213d; --ruby-deep:#87152e; --ruby-light:#fff0f2;
+  --ruby-edge:#ebc6cd; --ruby-glow:#ffacb8;
+  --pp32-rose-ink:#fff; --pp32-rose-sub:#f1e5eb; --pp32-rose-soft:#ffbfca;
+  --pp32-rose-dark:var(--ink); --pp32-rose-muted:var(--muted);
+  --ruby-banner:radial-gradient(ellipse at 98% 0%,#af24494d,transparent 61%),linear-gradient(116deg,#211d28 4%,#3a202e 60%,#631a32);
+  --ruby-shadow:0 2px 4px #23162604,0 9px 26px #2316260a;
+}
+html[data-pp32-theme="adminred"] .top {
+  background:linear-gradient(103deg,#191921,#2b1c27 65%,#491d2c);
+  box-shadow:inset 0 -2px #b92846,0 3px 16px #1d112212;
+}
+html[data-pp32-theme="adminred"] .top :is(.nav-home,.pp32-theme-toggle,.pm-bell,#out) {
+  color:white; background:#ffffff0e; border:1px solid #ffffff30; box-shadow:none;
+}
+html[data-pp32-theme="adminred"] .top :is(.nav-home,.pp32-theme-toggle,.pm-bell,#out):hover {background:#ffffff24;border-color:#ffffff57}
+html[data-pp32-theme="adminred"] .top .role {color:#ffe1e6;background:#a921414f;border:1px solid #f3889f55}
+html[data-pp32-theme="adminred"] .pp32-theme-menu {border-color:var(--line);box-shadow:0 16px 42px #180d2026}
+html[data-pp32-theme="adminred"] .pp32-theme-choice.is-selected {background:var(--ruby-light);color:var(--ruby-deep);border-color:var(--ruby-edge)}
+html[data-pp32-theme="adminred"] .pp32-swatch-red {background:linear-gradient(135deg,#241e28 50%,#bd2847 50%)}
+
+/* Main project surfaces */
+html[data-pp32-theme="adminred"] .home-masthead.hr-enhanced,
+html[data-pp32-theme="adminred"] .home-page .hp-deck-card,
+html[data-pp32-theme="adminred"] .home-page .hp-deck-card:nth-child(2),
+html[data-pp32-theme="adminred"] .home-page .home-guide-banner.gd-home-banner,
+html[data-pp32-theme="adminred"] .home-page .home-guide-banner.gd-home-banner:hover,
+html[data-pp32-theme="adminred"] :is(.rg-project-hero,.cw-hero,.cw-detail-hero,.cw-project-cta,.gd-hero,.il-hero,.pw-workspace .pw-main-hero,.pw-section-hero,.rg-editor-hero,.pr-hero,.rp-report-header,.bd-hero) {
+  background:var(--ruby-banner); border-color:#522336; color:#fff;
+  box-shadow:0 8px 22px #25132214; --hp-accent:var(--ruby-glow);
+}
+html[data-pp32-theme="adminred"] .home-masthead.hr-enhanced .hr-headline-accent {color:var(--ruby-glow)}
+html[data-pp32-theme="adminred"] .hr-enhanced :is(.hr-visual,.home-metrics>div,.home-system),
+html[data-pp32-theme="adminred"] :is(.cw-hero-art,.gd-hero-art,.gd-home-visual,.pw-progress-panel,.hr-visual-badge,.cw-detail-symbol,.cw-cta-icon) {
+  background:#110f1d52; border-color:#ffffff29;box-shadow:none;
+}
+html[data-pp32-theme="adminred"] :is(.hr-visual-head,.hr-visual-footer,.hr-visual-badge,.cw-detail-hero p,.cw-cta-copy>span,.cw-detail-hero h1 span) {color:#f2e1e6}
+html[data-pp32-theme="adminred"] :is(.cw-cta-icon,.cw-detail-symbol,.cw-cta-arrow,.cw-cta-copy small,.cw-overline,.home-page .hp-deck-card .hp-deck-eyebrow) {color:#ffbfca}
+html[data-pp32-theme="adminred"] .hr-hero-actions .hr-primary-cta {color:#fff;background:#bf2144;border-color:#ed5873;box-shadow:0 4px 13px #17091222}
+html[data-pp32-theme="adminred"] .hr-hero-actions .hr-primary-cta:hover {background:#d42649}
+html[data-pp32-theme="adminred"] .hr-hero-actions .hr-ghost-cta {color:#fff;border-color:#ffffff45;background:#ffffff0e}
+html[data-pp32-theme="adminred"] .hr-hero-actions .hr-ghost-cta:hover {background:#ffffff20}
+html[data-pp32-theme="adminred"] .home-page .hp-deck-card .home-project-footer b {color:#fff;background:#ffffff12;border-color:#ffffff38}
+html[data-pp32-theme="adminred"] .home-page .hp-deck-card:is(:hover,:focus-visible,.hp-deck-selected) {border-color:#db627b;box-shadow:0 13px 32px #47152b24}
+
+/* Readable neutral surfaces and a single accent for actions */
+html[data-pp32-theme="adminred"] :is(.home-admin,.hr-shortcut,.pp32-nav-path,.ppmap-home,.cw-metric,.cw-table-card,.rg-count,.pp32-module-count,.pw-panel,.pw-module,.rp-stat,.rp-table-wrap,.pp32-bulk-bar,.bd-launch,.sw-upload,.sw-document,.sw-folder,.ic-section,.ic-metric,.pm-panel,.user-row) {
+  background:#fff;border-color:var(--line);box-shadow:var(--ruby-shadow);
+}
+html[data-pp32-theme="adminred"] :is(.hr-shortcut b,.home-section-head h2,.sw-section-title,.cw-metric strong,.pp32-bulk-heading b,.cw-table-card td b,.rg-heading h2,.pp32-modules-heading h2,.cw-heading h2) {color:var(--ink)}
+html[data-pp32-theme="adminred"] :is(.hr-shortcut small,.hp-section-subtitle,.cw-metric>span,.cw-metric strong small,.pp32-bulk-heading span,.pp32-nav-path-hint,.pp32-nav-path-title) {color:var(--muted)}
+html[data-pp32-theme="adminred"] :is(.rg-heading h2 em,.pp32-modules-heading h2 em,.cw-heading h2 em,.hr-shortcut>strong,.sw-link,.ppmap-eyebrow,.cw-heading .cw-eyebrow,.pp32-module-eyebrow,.rg-label,.rg-count,.pp32-module-count) {color:var(--ruby)}
+html[data-pp32-theme="adminred"] :is(.hr-shortcut-icon,.sw-folder-symbol,.sw-pdf,.pr-link-icon) {background:var(--ruby-light);color:var(--ruby);border-color:var(--ruby-edge)}
+html[data-pp32-theme="adminred"] :is(.hr-shortcut,.sw-folder,.sw-document,.cw-metric):hover {border-color:#d99da9;box-shadow:0 7px 20px #70152d10}
+html[data-pp32-theme="adminred"] .pp32-nav-path-item {color:#4b4651}
+html[data-pp32-theme="adminred"] .pp32-nav-path-item:hover:not(:disabled) {color:var(--ruby);background:var(--ruby-light)}
+html[data-pp32-theme="adminred"] .pp32-nav-path-item[aria-current="page"] {background:var(--ruby-light);color:var(--ruby-deep);box-shadow:inset 3px 0 var(--ruby)}
+html[data-pp32-theme="adminred"] .app-back-enhanced {background:#fff!important;border-color:var(--line)!important;color:var(--ruby-deep)!important}
+html[data-pp32-theme="adminred"] .app-back-arrow {background:var(--ruby)!important;border-color:var(--ruby)!important;color:#fff!important}
+html[data-pp32-theme="adminred"] :is(.btn:not(.sec):not(.danger),.tab.active,.pm-primary,.cw-btn:not(.cw-btn-outline),.pw-btn:not(.secondary):not(.danger),.ppmap-main-button,.ppmap-save,.rp-action:not(.rp-excel),.pp32-pdf-open) {
+  background:var(--ruby);border-color:var(--ruby);color:white;box-shadow:none;
+}
+html[data-pp32-theme="adminred"] :is(.btn:not(.sec):not(.danger),.pm-primary,.cw-btn:not(.cw-btn-outline),.ppmap-main-button,.ppmap-save,.pp32-pdf-open):hover:not(:disabled) {background:var(--ruby-deep);border-color:var(--ruby-deep)}
+html[data-pp32-theme="adminred"] :is(.cw-btn-outline,.pm-secondary) {color:var(--ruby-deep);background:#fff;border-color:var(--ruby-edge)}
+html[data-pp32-theme="adminred"] :is(input,select,textarea) {accent-color:var(--ruby)}
+html[data-pp32-theme="adminred"] :is(button,a,input,select,textarea,summary,[role="button"]):focus-visible {outline:3px solid #dc4564;outline-offset:3px}
+html[data-pp32-theme="adminred"] :is(input,textarea,select):focus {border-color:var(--ruby);box-shadow:0 0 0 3px #ac173913}
+
+/* Crossing modules, documentation and cable tables */
+html[data-pp32-theme="adminred"] .tiles.pp32-module-grid :is(.pp32-module-card,.im-line-card) {
+  background:var(--ruby-banner)!important;border-color:#542b3c!important;
+  --pp32-accent:var(--ruby-glow);box-shadow:0 7px 17px #32142b14;
+}
+html[data-pp32-theme="adminred"] .tiles.pp32-module-grid :is(.pp32-module-card,.im-line-card)::before {background:linear-gradient(90deg,#ef536d,#e2416580 44%,transparent)}
+html[data-pp32-theme="adminred"] .tiles.pp32-module-grid :is(.pp32-module-card,.im-line-card):hover {border-color:#d44a65!important;box-shadow:0 11px 26px #44102426}
+html[data-pp32-theme="adminred"] .tiles.pp32-module-grid :is(.pp32-mod-kicker,.im-card-kicker,.ic-tile-eyebrow,.pp32-mod-arrow,.pp32-mod-icon,.im-tile-icon) {color:#ffb9c4!important}
+html[data-pp32-theme="adminred"] .tiles.pp32-module-grid :is(.pp32-mod-description,.im-card-copy,.ic-tile-description,.ic-tile-bottom,.pp32-mod-footer) {color:#f2e6e9!important}
+html[data-pp32-theme="adminred"] .tiles.pp32-module-grid :is(.pp32-mod-icon,.im-tile-icon,.pp32-mod-badge,.im-active,.ic-tile-top b) {background:#ffffff10;border-color:#ffffff30;color:#ffd3db}
+html[data-pp32-theme="adminred"] :is(.sw-hero,.ic-report-head,.pp32-pdf-strip,.pr-project-link) {background:linear-gradient(112deg,#fff,#fff1f3);border-color:var(--ruby-edge);color:var(--ink)}
+html[data-pp32-theme="adminred"] .sw-folder[data-sw-book="5"] {background:linear-gradient(120deg,#fff,#fff3f5);border-color:#e2a9b5}
+html[data-pp32-theme="adminred"] .sw-book-five :is(.sw-document,.sw-upload) {background:#fff;border-color:var(--ruby-edge)}
+html[data-pp32-theme="adminred"] .cw-table-card th {background:#f6f4f6;color:#59515d}
+html[data-pp32-theme="adminred"] .cw-table-card td {border-color:#edeaf0;color:#413b49}
+html[data-pp32-theme="adminred"] .cw-table-card tbody tr:hover {background:#fff6f7}
+html[data-pp32-theme="adminred"] .cw-type-marker {background:var(--ruby)}
+html[data-pp32-theme="adminred"] .cw-table-card .cw-num {color:#4c2032;font-variant-numeric:tabular-nums}
+html[data-pp32-theme="adminred"] .home-page .hp-deck-card:first-child {background:linear-gradient(125deg,#21212c,#442938);border-color:#513243}
+html[data-pp32-theme="adminred"] .home-page .hp-deck-card:nth-child(2) {background:linear-gradient(125deg,#49192b,#871f3b);border-color:#a63c55}
+html[data-pp32-theme="adminred"] .home-page .home-guide-banner.gd-home-banner .gd-home-visual {background:#18131d52;border-color:#ffffff21}
+html[data-pp32-theme="adminred"] .home-masthead.hr-enhanced :is(.home-metrics>div,.home-system) {background:#100e1b50;border-color:#ffffff24}
+html[data-pp32-theme="adminred"] .tiles.pp32-module-grid .ic-tile-top svg {color:var(--ruby-glow)}
+html[data-pp32-theme="adminred"] .tiles.pp32-module-grid .ic-tile-top b {background:none;color:#ffbfca}
+html[data-pp32-theme="adminred"] .cw-type-marker {box-shadow:0 0 0 3px #ac17390f}
+html[data-pp32-theme="adminred"] :is(.rg-search,.cw-search,.rg-toolbar select,.cw-toolbar select,.rg-group-toolbar input,.rg-group-toolbar select) {background:#fff;color:var(--ink);border-color:var(--line)}
+html[data-pp32-theme="adminred"] :is(.rg-search,.cw-search):focus-within {border-color:var(--ruby);box-shadow:0 0 0 3px #ac173913}
+html[data-pp32-theme="adminred"] :is(.rg-search,.cw-search) input {color:var(--ink);outline:none;box-shadow:none}
+html[data-pp32-theme="adminred"] :is(.rg-search,.cw-search) span {color:var(--ruby)}
+html[data-pp32-theme="adminred"] .pp32-nav-path .pp32-nav-path-item[aria-current="page"] .pp32-path-icon {background:var(--ruby);color:white}
+html[data-pp32-theme="adminred"] :is(.home-admin-label,.home-section-head p) {color:var(--muted)}
+}

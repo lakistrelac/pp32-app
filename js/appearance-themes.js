@@ -10,7 +10,7 @@ function apply(value,save){
  document.documentElement.dataset.pp32Theme=theme;
  if(save)try{localStorage.setItem(KEY,theme)}catch(_){}
  const meta=document.querySelector('meta[name="theme-color"]');
- if(meta)meta.setAttribute('content',theme==='adminred'?'#451c27':theme==='admingreen'?'#164d35':theme==='dark'?'#111315':'#102b46');
+ if(meta)meta.setAttribute('content',theme==='adminred'?'#211d27':theme==='admingreen'?'#164d35':theme==='dark'?'#111315':'#102b46');
  document.querySelectorAll('.pp32-theme-choice').forEach(b=>{
   const active=b.dataset.theme===theme;b.setAttribute('aria-pressed',String(active));
   b.classList.toggle('is-selected',active);
